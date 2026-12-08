@@ -1120,7 +1120,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     html[data-perf="hafif"][data-look="cam"] .topbar { background: color-mix(in srgb, var(--leather) 94%, #000); }
     html[data-perf="hafif"][data-look="cam"] .nav { background: color-mix(in srgb, var(--leather) 93%, transparent); }
     html[data-perf="hafif"][data-look="cam"] .sheet { background: rgba(10, 18, 15, .5); }
-    html[data-perf="hafif"][data-look="cam"] .sheet-card { background: var(--sheet); animation: up .2s ease both; }
+    html[data-perf="hafif"][data-look="cam"] .sheet-card { background: var(--sheet) !important; animation: up .2s ease both; }
     html[data-perf="hafif"][data-look="cam"] .toast { background: color-mix(in srgb, var(--leather) 96%, transparent); }
     html[data-perf="hafif"][data-look="cam"] .vt-fwd .page-inner, html[data-perf="hafif"][data-look="cam"] .vt-back .page-inner, html[data-perf="hafif"][data-look="cam"] .vt-fade .page-inner { animation: vtFade .16s ease both; }
     html[data-perf="hafif"][data-look="cam"] .kpi, html[data-perf="hafif"][data-look="cam"] .fab, html[data-perf="hafif"][data-look="cam"] .pbar i { animation: none !important; }
@@ -1263,6 +1263,23 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     html[data-look="duz"][data-mode="dark"] .brand-mark, html[data-look="duz"][data-mode="dark"] .btn-gold, html[data-look="duz"][data-mode="dark"] .btn-leather,
     html[data-look="duz"][data-mode="dark"] .nav .nav-plus { background: var(--gold); color: #1a1612; }
     html[data-look="yumusak"][data-mode="dark"] .chip.on { background: var(--gold); color: #1a1612; }
+
+    /* ===== v16: protestolu çek / senet ===== */
+    .pt-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .pt-chip { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+    .pt-chip.ok { background: color-mix(in srgb, var(--tahsil, #1f7a4d) 16%, transparent); color: var(--tahsil, #1f7a4d); }
+    .pt-chip.warn { background: color-mix(in srgb, var(--erte) 18%, transparent); color: var(--erte); }
+    .pt-alert { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--erte) 14%, transparent); color: var(--ink); }
+    .pt-card-ozet { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--red) 40%, var(--line)); background: color-mix(in srgb, var(--red) 7%, var(--sheet)); color: var(--ink); margin: 10px 0; cursor: pointer; }
+    .pt-card { cursor: pointer; }
+
+    /* ===== v16: kolay katılım ===== */
+    .inv-card { padding: 14px; margin: 12px 0; }
+    .inv-code { text-align: center; font-size: 34px; font-weight: 800; letter-spacing: .12em; font-family: ui-monospace, "SF Mono", Consolas, monospace; margin: 2px 0 4px; user-select: all; }
+    .inv-qr { width: 190px; max-width: 70%; margin: 10px auto; padding: 8px; background: #fff; border-radius: 12px; line-height: 0; }
+    .inv-qr svg { width: 100%; height: auto; display: block; }
+    .join-tip { display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--tahsil, #1f7a4d) 12%, var(--sheet)); border: 1px solid color-mix(in srgb, var(--tahsil, #1f7a4d) 35%, var(--line)); color: var(--ink); }
+    .join-tip .btn { min-height: 40px; padding: 6px 12px; }
   </style>
 </head>
 <body>
@@ -1277,14 +1294,15 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   const ID_KEY = "kirtasiye_ortak_defter_id";
   /* Ortak defter kodu: bağlantıdaki #d=KOD ya da bu cihazda daha önce kaydedilen kod.
      Bağlantıyı bilen HERKES okuyabilir ve düzenleyebilir. */
+  const INVITE_Q = (location.search.match(/[?&]k=([A-Za-z0-9-]{8,10})/) || [])[1] || "";
   const ID_RE = /^[A-Za-z0-9_-]{16,}$/;
   let DEFTER_ID = (() => {
-    const h = (location.hash.match(/[#&]d=([A-Za-z0-9_-]{16,})/) || [])[1];
-    if (h) { try { localStorage.setItem(ID_KEY, h); } catch (e) {} return h; }
+    const h = (location.hash.match(/[#&]d=([A-Za-z0-9_-]{16,})/) || location.search.match(/[?&]d=([A-Za-z0-9_-]{16,})/) || [])[1];
+    if (h) { try { if (localStorage.getItem(ID_KEY) !== h) localStorage.setItem("kirtasiye_ipucu", "1"); localStorage.setItem(ID_KEY, h); } catch (e) {} return h; }
     try { const v = localStorage.getItem(ID_KEY); return ID_RE.test(v || "") ? v : null; } catch (e) { return null; }
   })();
   const cacheKey = () => DEFTER_ID ? KEY + ":" + DEFTER_ID : KEY;
-  const BUILD = "15";
+  const BUILD = "16";
   const FB_VERSIONS = ["13.0.0", "12.8.0", "12.2.1"]; /* sırayla denenir */
   /* Firebase web ayarları herkese açık bilgidir. firebase-config.js okunamazsa bu yedek kullanılır. */
   const FB_DEFAULT = {
@@ -1308,7 +1326,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   const GUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
   const GUN3 = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
-  const ACT_AD = { olusturuldu: "Oluşturuldu", duzenlendi: "Düzenlendi", tahsil: "Tahsil edildi", kismi: "Kısmi tahsilat", ertelendi: "Ertelendi", silindi: "Silindi", geri: "Geri getirildi", tahsilduzenle: "Tahsilat düzenlendi", tahsiliptal: "Tahsilat iptal edildi" };
+  const ACT_AD = { olusturuldu: "Oluşturuldu", duzenlendi: "Düzenlendi", tahsil: "Tahsil edildi", kismi: "Kısmi tahsilat", ertelendi: "Ertelendi", silindi: "Silindi", geri: "Geri getirildi", tahsilduzenle: "Tahsilat düzenlendi", tahsiliptal: "Tahsilat iptal edildi", protestoekle: "Protestolu evrak kaydı", protestonot: "Protesto takip notu", protestodurum: "Protesto durumu" };
   const TK_AD = { soz: "Ödeme sözü", vade: "Vadeli alacak", plan: "Planlı tahsilat" };
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -1531,7 +1549,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   function overdueList() {
     return kayitlar().filter(isLate).sort((a,b) => (a.vade||"").localeCompare(b.vade||"") || (a.musteri||"").localeCompare(b.musteri||"", "tr"));
   }
-  function kayitlar() { return db.kayitlar.filter(k => !k.silindi); }
+  function kayitlar() { return db.kayitlar.filter(k => !k.silindi && k.tip !== "protesto"); }
   function ofDate(iso) { return kayitlar().filter(k => k.vade === iso); }
   function movedFrom(iso) { return kayitlar().filter(k => (k.ertelemeGecmisi || []).some(e => e.eski === iso)); }
 
@@ -1569,6 +1587,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   function icon(name) {
     const p = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
     const m = {
+      warn: `<svg viewBox="0 0 24 24" ${p}><path d="M12 3.2 21.6 20H2.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>`,
       home: `<svg viewBox="0 0 24 24" ${p}><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
       book: `<svg viewBox="0 0 24 24" ${p}><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>`,
       cal: `<svg viewBox="0 0 24 24" ${p}><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
@@ -1598,7 +1617,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     ["defter", "Defter", "book"],
     ["takvim", "Takvim", "cal"],
     ["musteri", "Müşteri", "people"],
-    ["rapor", "Rapor", "chart"]
+    ["rapor", "Rapor", "chart"],
+    ["protesto", "Protesto", "warn"]
   ];
 
   function headerKlasik() {
@@ -1697,6 +1717,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
         ${sec("Geciken ödemeler", "var(--red)", d.gec, true)}
         ${sec("Bugün vadesi gelenler", "var(--bekle)", d.bug, false)}
         ${sec("Yarın vadesi gelecekler", "var(--erte)", d.yarin, false)}
+        ${ptDigestHtml()}
         ${!d.ert.length && !d.gec.length && !d.bug.length && !d.yarin.length ? `<div class="empty">Takipte ödeme yok, her şey yolunda.</div>` : ""}
         <button class="btn btn-leather" id="digDone" style="width:100%;margin-top:14px">Bugünlük tamam</button>
       </div>`);
@@ -1730,7 +1751,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   }
 
   function nav() {
-    const onId = view === "rapor" ? "musteri" : view;
+    const onId = (view === "rapor" || view === "protesto") ? "musteri" : view;
     const item = id => { const [, ad, ic] = VIEWS.find(x => x[0] === id); return `<button data-view="${id}" class="${onId === id ? "on" : ""}">${icon(ic)}<span>${ad}</span></button>`; };
     return `<nav class="nav">${isCam() ? `<i class="gi"></i>` : ""}${item("ozet")}${item("defter")}<button class="nav-plus" id="navPlus" aria-label="Yeni tahsilat ekle">+</button>${item("takvim")}${item("musteri")}</nav>`;
   }
@@ -1817,7 +1838,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
           <div class="sum ert"><div class="k">Bu ay tahsil</div><div class="v">${fmtK(buAyTahsil)}</div></div>
         </div>
       </div>
+      ${joinTipCard()}
       ${hedefCard()}
+      ${protestoCard()}
 
       <div class="sec-title">Bugün tahsil edilecekler <span class="cnt">${todayOpen.length}</span></div>
       ${todayOpen.length ? cardsGrid(todayOpen) : `
@@ -2088,6 +2111,11 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       if (k.telefon) map[name].tel = k.telefon;
       map[name].tel ||= k.telefon || "";
     });
+    protestolar().forEach(k => {
+      const nm = (k.musteri || "").trim(); if (!nm) return;
+      if (!map[nm]) map[nm] = { ad: nm, bek: 0, tah: 0, n: 0, last: "", tel: k.telefon || "" };
+      if (ptAcik(k)) { map[nm].prot = round2((map[nm].prot || 0) + ptKalan(k)); map[nm].protN = (map[nm].protN || 0) + 1; }
+    });
     return Object.values(map).sort((a,b) => b.bek - a.bek || a.ad.localeCompare(b.ad, "tr"));
   }
 
@@ -2111,7 +2139,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
             <div class="ava" style="--ah:${hueOf(c.ad)}">${esc(initials(c.ad))}</div>
             <div style="flex:1;min-width:0">
               <div style="font-weight:800;overflow-wrap:anywhere">${esc(c.ad)}</div>
-              <div class="meta">${c.n} kayıt · Son vade ${fmtDate(c.last)}</div>
+              <div class="meta">${c.n ? `${c.n} kayıt · Son vade ${fmtDate(c.last)}` : "Yalnızca protestolu evrak"}</div>${c.prot ? `<div class="pt-chips"><span class="pt-chip">⚖️ Protestolu ${fmtTRY(c.prot)} · ${c.protN} evrak</span></div>` : ""}
               ${scoreLine(c.ad)}
             </div>
             <div style="text-align:right;flex:0 0 auto">
@@ -2205,7 +2233,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     const sg = document.querySelector(".page .seg"); if (sg) { const si = +sg.dataset.idx; placeInd(sg, si, si); }
   });
   function header() { return isCam() ? headerCam() : headerKlasik(); }
-  const BASLIK = { ozet: "Özet", defter: "Defter", takvim: "Takvim", musteri: "Müşteriler", rapor: "Rapor" };
+  const BASLIK = { ozet: "Özet", defter: "Defter", takvim: "Takvim", musteri: "Müşteriler", rapor: "Rapor", protesto: "Protesto" };
   let lastViewIdx = -1, lastCalMode = "";
   function render() {
     if (leaving) return;
@@ -2215,6 +2243,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     else if (view === "defter") body = renderDefter();
     else if (view === "takvim") body = renderTakvim();
     else if (view === "musteri") body = renderMusteri();
+    else if (view === "protesto") body = renderProtesto();
     else body = renderRapor();
     /* Geçiş animasyonu yalnızca menü/mod/tarih aralığı değişince oynar (canlı güncellemelerde titremez) */
     const vi = VIEWS.findIndex(v => v[0] === view);
@@ -2225,7 +2254,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     const viewChanged = lastViewIdx !== -1 && vi !== lastViewIdx;
     const prevVi = lastViewIdx;
     lastViewIdx = vi; lastCalMode = modeKey; navDir = 0;
-    const subs = { ozet: "", defter: "Günlük kayıtlar", takvim: "Planlı ödemeler ve tahsilatlar", musteri: "", rapor: "" };
+    const subs = { ozet: "", defter: "Günlük kayıtlar", takvim: "Planlı ödemeler ve tahsilatlar", musteri: "", rapor: "", protesto: "Protestolu çek ve senet takibi" };
     document.getElementById("app").innerHTML =
       `<div id="main" class="${cls}">${header()}<main class="page"><div class="page-inner">${!BIG_LOOKS.includes(curLook()) ? "" : `<div class="lt"><h1>${BASLIK[view] || ""}</h1>${subs[view] ? `<p>${subs[view]}</p>` : ""}</div>`}${body}</div></main></div>${nav()}<button class="fab" id="fab" aria-label="Yeni tahsilat ekle">+</button>`;
     if (viewChanged) { const pg = document.querySelector(".page"); if (pg) pg.scrollTop = 0; }
@@ -2647,16 +2676,19 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
           <div class="sum ert"><div class="k">Ertelenen</div><div class="v">${fmtK(s.ert)}</div></div>
         </div>
         ${scorePanel(ad)}
+        ${ptCustomerHtml(ad)}
         <div class="g2" style="margin-bottom:12px">
           <button class="btn btn-gold" id="cShare">Ekstre görseli</button>
           ${bek.length ? `<a class="btn btn-wa owner" href="${waLink(bek[0])}" target="_blank" rel="noopener" data-wak="${bek[0].id}">${icon("msg")} WhatsApp</a>` : `<button class="btn btn-ghost" disabled>WhatsApp</button>`}
         </div>
         ${cardsGrid(list)}
         <button class="btn btn-leather" id="cAdd" style="width:100%;margin-top:8px">Bu müşteriye kayıt ekle</button>
+        <button class="btn btn-ghost" id="cPt" style="width:100%;margin-top:8px">⚖️ Protestolu evrak ekle</button>
       </div>`, true);
     document.getElementById("sheetClose").onclick = closeSheet;
     document.getElementById("cShare").onclick = () => openStatement(ad);
     document.getElementById("cAdd").onclick = () => { closeSheet(); openForm(null, { musteri: ad }); };
+    document.getElementById("cPt").onclick = () => openProtestoForm(null, { musteri: ad });
     document.querySelectorAll("[data-act]").forEach(b => b.onclick = e => {
       e.stopPropagation();
       const k = kayitlar().find(x => x.id === b.dataset.id);
@@ -3229,7 +3261,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     a.forEach(b => { s += String.fromCharCode(b); });
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-  const shareLink = () => `${location.origin}${location.pathname}#d=${DEFTER_ID}`;
+  const shareLink = () => `${location.origin}${location.pathname}?d=${DEFTER_ID}#d=${DEFTER_ID}`;
   const sharedSettingsJson = () => JSON.stringify({ magaza: db.magaza, firma: { tel: db.firma.tel, vergi: db.firma.vergi, adres: db.firma.adres }, silmePin: db.silmePin || null, ust: db.ust || [], hedef: Number(db.hedef) || 0, mesai: db.mesai || null, sablonlar: db.sablonlar || null, otoErt: db.otoErt === false ? false : true });
 
   async function loadSdk() {
@@ -3451,7 +3483,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     const waHref = "https://wa.me/?text=" + encodeURIComponent("Ödeme defteri (ortak, canlı):\n" + link);
     return `
       <div class="panel" style="padding:12px">
-        <div class="meta" style="margin-bottom:8px">Bu bağlantıya sahip <b>herkes</b> aynı defteri canlı görür; kayıt ekleyebilir, düzenleyebilir ve silebilir.</div>
+        <button class="btn btn-gold" id="pInvite" style="width:100%;margin-bottom:10px;min-height:48px">🔑 Davet kodu / QR ile kullanıcı ekle</button>
+        <div class="meta" style="margin-bottom:8px">Kalıcı bağlantıya sahip <b>herkes</b> aynı defteri canlı görür; kayıt ekleyebilir, düzenleyebilir ve silebilir.</div>
         <input class="inp" id="pLink" readonly value="${esc(link)}" onclick="this.select()" />
         <div class="g2" style="margin-top:8px">
           <button class="btn btn-gold" id="pCopy">Bağlantıyı kopyala</button>
@@ -3468,6 +3501,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     if (!host) return;
     host.innerHTML = shareSectionHtml();
     const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+    on("pInvite", openInviteSheet);
     on("pDiag", () => { closeSheet(); openStatusSheet(); });
     on("pCopy", async () => {
       try { await navigator.clipboard.writeText(shareLink()); toast("Bağlantı kopyalandı"); }
@@ -3515,7 +3549,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
         </div>
         <p class="meta" style="margin:8px 0">Durum: <b id="shareStatus" style="color:${syncColor()}">${esc(syncLabel())}</b></p>
         ${link ? `
-        <p class="meta" style="margin:0 0 8px">Bu bağlantıyı açan <b>herkes</b> aynı defteri canlı görür, kayıt ekleyip düzenleyebilir.</p>
+        <button class="btn btn-gold" id="pInvite" style="width:100%;margin-bottom:10px">🔑 Davet kodu / QR ile kullanıcı ekle</button>
+        <p class="meta" style="margin:0 0 8px">Kalıcı bağlantı: bunu açan <b>herkes</b> aynı defteri canlı görür, kayıt ekleyip düzenleyebilir.</p>
         <input class="inp" id="pLink" readonly value="${esc(link)}" onclick="this.select()" />
         <div class="g2" style="margin-top:8px">
           <button class="btn btn-gold" id="pCopy">Bağlantıyı kopyala</button>
@@ -3534,6 +3569,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     repaintDevices();
     document.getElementById("pReload").onclick = () => location.reload();
     document.getElementById("pFix").onclick = hardRefresh;
+    const pi = document.getElementById("pInvite"); if (pi) pi.onclick = openInviteSheet;
     const cp = document.getElementById("pCopy");
     if (cp) cp.onclick = async () => {
       try { await navigator.clipboard.writeText(link); toast("Bağlantı kopyalandı"); }
@@ -3565,26 +3601,6 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     location.hash = "d=" + m[1];
     location.reload();
   }
-  function welcomeStart() {
-    let n = 0;
-    try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); n = r && Array.isArray(r.kayitlar) ? r.kayitlar.filter(k => !k.silindi).length : 0; } catch (e) {}
-    document.getElementById("app").innerHTML = `
-      <div style="min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px">
-        <div class="panel" style="max-width:440px;width:100%;padding:24px">
-          <div style="font-size:11px;letter-spacing:.18em;color:var(--mute);font-weight:700;text-align:center">ÖDEME DEFTERİ</div>
-          <h2 style="text-align:center;margin:8px 0 4px;font-size:20px">Ortak defter</h2>
-          <p class="meta" style="text-align:center;margin-bottom:14px">Bağlantıya sahip herkes aynı defteri canlı görür ve düzenler.</p>
-          <button class="btn btn-gold" id="wNew" style="width:100%">Yeni ortak defter oluştur</button>
-          ${n ? `<p class="meta" style="margin-top:6px;text-align:center">Bu cihazdaki <b>${n}</b> kayıt yeni defter içine aktarılacak.</p>` : ""}
-          <div class="meta" style="margin:16px 0 6px;text-align:center">— ya da size gönderilen bağlantıyla katılın —</div>
-          <input class="inp" id="wLink" placeholder="Defter bağlantısını buraya yapıştırın" />
-          <button class="btn btn-ghost" id="wJoin" style="width:100%;margin-top:8px">Bağlantıyla katıl</button>
-        </div>
-      </div>`;
-    document.getElementById("wNew").onclick = createDefter;
-    document.getElementById("wJoin").onclick = () => joinDefter(document.getElementById("wLink").value);
-  }
-
   /* ================= KİM YAPTI · ÇAKIŞMASIZ İŞLEM · SİLİNENLER · SİLME PIN'İ · CANLI BİLDİRİM · DÜZENLEME GÖSTERGESİ ================= */
 
   function authorLine(k) {
@@ -4026,7 +4042,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
 
   /* ---- 2) Aktivite akışı ---- */
   const dayOf = t => toISO(new Date(t));
-  const ACT_ICON = { olusturuldu: ["✚", "pl"], duzenlendi: ["✎", "pl"], tahsil: ["✓", "th"], kismi: ["◐", "th"], ertelendi: ["↻", "er"], silindi: ["✕", "ge"], geri: ["↺", "pl"], tahsilduzenle: ["✎", "th"], tahsiliptal: ["✕", "ge"] };
+  const ACT_ICON = { olusturuldu: ["✚", "pl"], duzenlendi: ["✎", "pl"], tahsil: ["✓", "th"], kismi: ["◐", "th"], ertelendi: ["↻", "er"], silindi: ["✕", "ge"], geri: ["↺", "pl"], tahsilduzenle: ["✎", "th"], tahsiliptal: ["✕", "ge"], protestoekle: ["⚖", "er"], protestonot: ["✎", "er"], protestodurum: ["⚖", "er"] };
   function activityEvents() {
     if (actTick === renderTick) return actCache;
     const ev = [];
@@ -4051,6 +4067,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       case "geri": return "Silinen kaydı geri getirdi";
       case "tahsilduzenle": return `Tahsilatı düzenledi · ${e.d || ""}`;
       case "tahsiliptal": return `Tahsilatı iptal etti · ${e.d || ""}`;
+      case "protestoekle": return `Protestolu evrak kaydı · ${e.d || ""}`;
+      case "protestonot": return `Protesto notu · ${e.d || ""}`;
+      case "protestodurum": return `Protesto durumu · ${e.d || ""}`;
       default: return ACT_AD[e.a] || e.a;
     }
   }
@@ -4112,7 +4131,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     document.querySelectorAll("[data-actf]").forEach(b => b.onclick = () => { actFilter = b.dataset.actf; openActivity(); });
     document.querySelectorAll("[data-actw]").forEach(b => b.onclick = () => { actWho = b.dataset.actw; openActivity(); });
     document.querySelectorAll("#sheet .row[data-open]").forEach(r => r.onclick = () => {
-      const k = kayitlar().find(x => x.id === r.dataset.open);
+      const k = db.kayitlar.find(x => x.id === r.dataset.open && !x.silindi);
       if (k) openDetail(k);
     });
   }
@@ -4623,7 +4642,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       const g = await readGenel(id); if (g && g.magaza) out.ad = g.magaza;
       const snap = await fbm.getDocsFromServer(fbm.collection(fbDb, "defterler", id, "kayitlar"));
       const recs = [];
-      snap.forEach(d => { try { const r = JSON.parse(d.data().d); r.id = d.id; normalizeRec(r); if (!r.silindi) recs.push(r); } catch (e) {} });
+      snap.forEach(d => { try { const r = JSON.parse(d.data().d); r.id = d.id; normalizeRec(r); if (!r.silindi && r.tip !== "protesto") recs.push(r); } catch (e) {} });
       const t = todayISO();
       out.n = recs.length;
       out.bak = round2(recs.filter(isOpen).reduce((a, k) => a + remaining(k), 0));
@@ -4986,7 +5005,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   }
 
   /* ---- Bildirim merkezi: eklenen, tahsil edilen, silinen, düzenlenen, ertelenen, geri getirilen — hepsi ---- */
-  const ACT_KIND = { olusturuldu: "ekle", tahsil: "tahsil", kismi: "tahsil", silindi: "sil", duzenlendi: "duzenle", ertelendi: "ertele", geri: "geri", tahsilduzenle: "duzenle", tahsiliptal: "sil" };
+  const ACT_KIND = { olusturuldu: "ekle", tahsil: "tahsil", kismi: "tahsil", silindi: "sil", duzenlendi: "duzenle", ertelendi: "ertele", geri: "geri", tahsilduzenle: "duzenle", tahsiliptal: "sil", protestoekle: "ekle", protestonot: "duzenle", protestodurum: "duzenle" };
   const KIND_AD = { ekle: "Eklenen", tahsil: "Tahsil edilen", sil: "Silinen", duzenle: "Düzenlenen", ertele: "Ertelenen", geri: "Geri getirilen" };
   const SEEN_KEY = "kirtasiye_bildirim_son";
   const btPref = k => !(db.ayar.bt && db.ayar.bt[k] === false);
@@ -5016,6 +5035,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
         case "geri": m = `${kim} silinen kaydı geri getirdi: ${nm}`; break;
         case "tahsilduzenle": m = `${kim} tahsilatı düzenledi: ${nm} · ${g.d || ""}`; break;
         case "tahsiliptal": m = `${kim} tahsilatı iptal etti: ${nm} · ${g.d || ""}`; break;
+        case "protestoekle": m = `${kim} protestolu evrak ekledi: ${nm} · ${fmtTRY(rec.tutar)}`; break;
+        case "protestonot": m = `${kim} protesto takip notu girdi: ${nm}`; break;
+        case "protestodurum": m = `${kim} protesto durumunu değiştirdi: ${nm} · ${g.d || ""}`; break;
       }
       if (m && btPref(kind)) out.push(m);
     });
@@ -5053,11 +5075,11 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     document.getElementById("sheetClose").onclick = closeSheet;
     document.getElementById("ncRem").onclick = () => openDigest(true);
     document.querySelectorAll("[data-ncf]").forEach(b => b.onclick = () => { ncFilter = b.dataset.ncf; openNotifCenter(); });
-    document.querySelectorAll("#sheet .row[data-open]").forEach(r => r.onclick = () => { const k = kayitlar().find(x => x.id === r.dataset.open); if (k) openDetail(k); });
+    document.querySelectorAll("#sheet .row[data-open]").forEach(r => r.onclick = () => { const k = db.kayitlar.find(x => x.id === r.dataset.open && !x.silindi); if (k) openDetail(k); });
   }
 
   /* ================= ORTA + DÜĞMESİ · MÜŞTERİ/RAPOR GEÇİŞİ · GÖRSEL İYİLEŞTİRMELER ================= */
-  const navBtn = v => ({ ozet: 0, defter: 1, takvim: 3, musteri: 4, rapor: 4 })[v];
+  const navBtn = v => ({ ozet: 0, defter: 1, takvim: 3, musteri: 4, rapor: 4, protesto: 4 })[v];
   let lastNavBtn = -1, lastSegKey = "";
   /* Müşteri ve Rapor aynı sekmede: üstte geçiş anahtarı */
   function segMR(active) {
@@ -5305,7 +5327,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       baslik: "CARİ HESAP EKSTRESİ · " + ad, alt: `${fmtDate(rows.length ? rows[0].iso : todayISO())} – ${fmtDate(todayISO())} · ${rows.length} hareket`,
       kolonlar: [{ ad: "Tarih", w: 14 }, { ad: "Açıklama", w: 36 }, { ad: "Borç", w: 16, sag: 1 }, { ad: "Tahsilat", w: 16, sag: 1 }, { ad: "Bakiye", w: 18, sag: 1 }],
       satirlar: rows.map(r => [fmtDate(r.iso), { t: r.acik, t2: r.acik2 }, r.borc ? fmtTRY(r.borc) : "", r.tah ? { t: "+" + fmtTRY(r.tah), c: "#1f7a4d", b: 1 } : "", { t: fmtTRY(r.bakiye), b: 1, c: r.bakiye > 0 ? "#8b2e2e" : "#1f7a4d" }]),
-      ozet: [["Toplam borç", fmtTRY(borc)], ["Toplam tahsilat", fmtTRY(tah), "#7fe0a0"], ["Güncel bakiye", fmtTRY(round2(borc - tah)), borc - tah > 0 ? "#ffb4a8" : "#7fe0a0"]]
+      ozet: [["Toplam borç", fmtTRY(borc)], ["Toplam tahsilat", fmtTRY(tah), "#7fe0a0"], ["Güncel bakiye", fmtTRY(round2(borc - tah)), borc - tah > 0 ? "#ffb4a8" : "#7fe0a0"]].concat(ptOpenFor(ad) > 0 ? [["Protestolu evrak (ayrı)", fmtTRY(ptOpenFor(ad)), "#ffb4a8"]] : [])
     }, logo));
   }
 
@@ -5453,6 +5475,409 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     if (document.getElementById("sheet").classList.contains("show") && document.getElementById("dDel")) openDetail(db.kayitlar.find(x => x.id === id));
   }, true);
 
+  /* ================= PROTESTOLU ÇEK / SENET TAKİBİ ================= */
+  /* Kayıtlar `kayitlar` koleksiyonunda `tip:"protesto"` ile tutulur; normal tahsilat listelerine/raporlara karışmaz. */
+  const PT_DURUM = ["Protestolu", "Bankada / noterde işlemde", "Avukata verildi", "İcra takibinde", "Ödeme sözü alındı", "Yapılandırıldı (yeni evrak)", "Zarar yazıldı"];
+  const PT_NEDEN = ["Karşılıksız çek", "Hesapta yeterli bakiye yok", "Hesap kapalı", "İmza uyuşmazlığı", "Senet ödenmedi", "Diğer"];
+  const protestolar = () => db.kayitlar.filter(k => k.tip === "protesto" && !k.silindi);
+  const ptKalan = k => Math.max(0, round2((k.tutar || 0) - (k.tahsilTutar || 0)));
+  const ptKapali = k => ptKalan(k) <= 0.009 || k.ptDurum === "Zarar yazıldı";
+  const ptAcik = k => !ptKapali(k);
+  const ptTakipGelen = k => ptAcik(k) && !!k.takipTarihi && k.takipTarihi <= todayISO();
+  const ptEtiket = k => ptKalan(k) <= 0.009 ? "Tahsil edildi" : (k.ptDurum || "Protestolu");
+  const ptTurAd = k => k.tur === "senet" ? "Senet" : "Çek";
+  const ptSonNot = k => { const g = (k.gecmis || []).filter(x => x.a === "protestonot").slice(-1)[0]; return g ? g.d : ""; };
+  const ptOpenFor = ad => round2(protestolar().filter(k => (k.musteri || "").trim() === ad && ptAcik(k)).reduce((a, k) => a + ptKalan(k), 0));
+  let ptFilter = "acik";
+  const PT_FILTERS = [["acik", "Açık"], ["takip", "Takip günü"], ["kapali", "Kapalı"], ["hepsi", "Tümü"]];
+  function ptList() {
+    const all = protestolar();
+    const l = ptFilter === "acik" ? all.filter(ptAcik) : ptFilter === "takip" ? all.filter(ptTakipGelen) : ptFilter === "kapali" ? all.filter(ptKapali) : all;
+    return l.slice().sort((a, b) => (a.takipTarihi || "9999").localeCompare(b.takipTarihi || "9999") || String(b.protestoTarihi || "").localeCompare(String(a.protestoTarihi || "")));
+  }
+  function ptCard(k) {
+    const acik = ptAcik(k), pct = Math.min(100, Math.round((k.tahsilTutar || 0) / (k.tutar || 1) * 100)), not = ptSonNot(k);
+    return `
+      <article class="card pt-card" data-ptopen="${k.id}">
+        <div class="spine ${acik ? "bekliyor" : "tahsil"}"></div>
+        <div class="card-top">
+          <div class="name-row no-stamp">${esc(k.musteri)}</div>
+          <div class="meta" style="margin-top:3px"><span class="type-pill">${ptTurAd(k)}</span>${k.belgeNo ? " · No: " + esc(k.belgeNo) : ""}${k.banka ? " · " + esc(k.banka) : ""}</div>
+          <div class="pt-chips"><span class="pt-chip ${ptKalan(k) <= 0.009 ? "ok" : ""}">${esc(ptEtiket(k))}</span>${ptTakipGelen(k) ? `<span class="pt-chip warn">⏰ Takip günü</span>` : ""}</div>
+        </div>
+        <div class="meta card-mid">Vade: <b>${fmtDate(k.vade)}</b> · Protesto: <b>${fmtDate(k.protestoTarihi)}</b>${k.neden ? " · " + esc(k.neden) : ""}${k.takipTarihi && acik ? ` · Sonraki takip: <b>${fmtDate(k.takipTarihi)}</b>` : ""}${not ? `<br/>“${esc(not.length > 90 ? not.slice(0, 90) + "…" : not)}”` : ""}</div>
+        <div class="card-amt"><div class="amt ${k.tahsilTutar ? "sub" : ""}">${k.tahsilTutar ? `${fmtTRY(k.tahsilTutar)} / ${fmtTRY(k.tutar)}` : fmtTRY(k.tutar)}</div><div class="meta">${acik ? "Kalan " + fmtTRY(ptKalan(k)) : "Kapandı"}</div><div class="pbar"><i style="width:${pct}%"></i></div></div>
+        ${acik ? `<div class="card-foot"><div class="acts"><button class="btn btn-leather" data-ptnote="${k.id}">Takip notu</button><button class="btn btn-tahsil" data-ptpay="${k.id}">Tahsilat</button></div></div>` : ""}
+      </article>`;
+  }
+  function renderProtesto() {
+    const all = protestolar(), ac = all.filter(ptAcik), tk = ac.filter(ptTakipGelen), tot = round2(ac.reduce((a, k) => a + ptKalan(k), 0)), tah = round2(all.reduce((a, k) => a + (k.tahsilTutar || 0), 0));
+    const list = ptList();
+    return segMR("protesto") + `
+      <div class="kpis">
+        <div class="kpi er"><div class="k"><i></i>Açık protestolu</div><div class="v">${fmtK(tot)}</div></div>
+        <div class="kpi pl"><div class="k"><i></i>Açık evrak</div><div class="v">${ac.length}</div></div>
+        <div class="kpi th"><div class="k"><i></i>Tahsil edilen</div><div class="v">${fmtK(tah)}</div></div>
+      </div>
+      ${tk.length ? `<div class="pt-alert">⏰ <b>${tk.length}</b> evrakta takip günü geldi.</div>` : ""}
+      <div class="tpl-acts" style="margin:10px 0"><button class="btn btn-gold" id="ptAdd">＋ Protestolu evrak ekle</button><button class="btn btn-ghost" id="ptCsv">CSV</button><button class="btn btn-ghost" id="ptImg">Görsel</button></div>
+      <div class="chips" style="margin:6px 0 10px;flex-wrap:wrap">${PT_FILTERS.map(([id, ad]) => `<button class="chip ${ptFilter === id ? "on" : ""}" data-ptf="${id}">${ad}</button>`).join("")}</div>
+      <div class="cards">${list.length ? list.map(ptCard).join("") : `<div class="empty">${all.length ? "Bu filtreye uyan evrak yok." : "Henüz protestolu çek/senet kaydı yok. “＋ Protestolu evrak ekle” ile başlayın."}</div>`}</div>`;
+  }
+  function protestoCard() {
+    const ac = protestolar().filter(ptAcik); if (!ac.length) return "";
+    const tk = ac.filter(ptTakipGelen).length, tot = round2(ac.reduce((a, k) => a + ptKalan(k), 0));
+    return `<button class="pt-card-ozet" id="ptOzet"><span style="font-size:22px">⚖️</span><div style="flex:1;min-width:0"><b>Protestolu evrak: ${ac.length} açık · ${fmtTRY(tot)}</b><div class="meta">${tk ? "⏰ Takip günü gelen: " + tk : "Takip tarihi gelen yok"}</div></div><span style="font-size:20px">›</span></button>`;
+  }
+  function ptDigestHtml() {
+    const tk = protestolar().filter(ptTakipGelen); if (!tk.length) return "";
+    return `<div class="sec-title" style="color:var(--red)">⚖️ Protesto takibi <span class="cnt">${tk.length}</span></div>
+      ${tk.map(k => `<div class="notify-row"><button class="mini-day" data-ptopen="${k.id}"><span class="d">${fmtDate(k.takipTarihi).slice(0, 5)}</span><span class="who">${esc(k.musteri)} · ${ptTurAd(k)}${k.belgeNo ? " " + esc(k.belgeNo) : ""}</span><span class="v">${fmtTRY(ptKalan(k))}</span></button></div>`).join("")}`;
+  }
+  function ptCustomerHtml(ad) {
+    const l = protestolar().filter(k => (k.musteri || "").trim() === ad).sort((a, b) => ptKalan(b) - ptKalan(a));
+    if (!l.length) return "";
+    return `<label class="fld">⚖️ Protestolu çek / senet</label><div class="group">${l.map(k => `<div class="row" data-ptopen="${k.id}"><div class="ic ${ptAcik(k) ? "er" : "th"}">${ptAcik(k) ? "!" : "✓"}</div><div class="mid"><div class="t1">${ptTurAd(k)}${k.belgeNo ? " · " + esc(k.belgeNo) : ""}</div><div class="t2">${esc(ptEtiket(k))} · protesto ${fmtDate(k.protestoTarihi)}</div></div><div class="v">${fmtTRY(ptAcik(k) ? ptKalan(k) : k.tutar)}</div></div>`).join("")}</div>`;
+  }
+  const ptSelect = (id, opts, cur) => `<select class="inp" id="${id}">${opts.map(o => `<option value="${esc(o)}" ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  function openProtesto(id) {
+    const k = db.kayitlar.find(x => x.id === id && x.tip === "protesto"); if (!k) return;
+    const log = (k.gecmis || []).filter(g => ["protestoekle", "protestonot", "protestodurum", "silindi", "geri", "duzenlendi"].includes(g.a)).slice().reverse();
+    const rows = payRows(k), acik = ptAcik(k);
+    openSheet(`
+      <div class="sheet-card full">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1;font-size:18px;min-width:0;overflow-wrap:anywhere">${esc(k.musteri)}</h2><button class="btn btn-ghost" id="sheetClose">Kapat</button></div>
+        <div class="meta" style="margin:2px 0 8px">⚖️ Protestolu ${ptTurAd(k).toLowerCase()}${k.belgeNo ? " · No " + esc(k.belgeNo) : ""} · <span class="pt-chip ${ptKalan(k) <= 0.009 ? "ok" : ""}">${esc(ptEtiket(k))}</span></div>
+        <div class="sum-grid">
+          <div class="sum bek"><div class="k">Tutar</div><div class="v">${fmtK(k.tutar)}</div></div>
+          <div class="sum tah"><div class="k">Tahsil</div><div class="v">${fmtK(k.tahsilTutar || 0)}</div></div>
+          <div class="sum ert"><div class="k">Kalan</div><div class="v">${fmtK(ptKalan(k))}</div></div>
+        </div>
+        <div class="panel" style="padding:12px;margin:10px 0;font-size:14px;line-height:1.6">
+          Vade: <b>${fmtDate(k.vade)}</b> · Protesto tarihi: <b>${fmtDate(k.protestoTarihi)}</b><br/>
+          ${k.banka ? `Banka / ibraz yeri: <b>${esc(k.banka)}</b><br/>` : ""}${k.neden ? `Protesto nedeni: <b>${esc(k.neden)}</b><br/>` : ""}
+          ${k.takipTarihi && acik ? `Sonraki takip: <b>${fmtDate(k.takipTarihi)}</b>${ptTakipGelen(k) ? " ⏰" : ""}<br/>` : ""}${k.not ? `Not: ${esc(k.not)}<br/>` : ""}
+          ${k.olusturan ? `<span class="meta">Kaydeden: ${esc(k.olusturan)}</span>` : ""}
+        </div>
+        ${acik ? `<div class="g2"><button class="btn btn-leather" data-ptnote="${k.id}">Takip notu / durum</button><button class="btn btn-tahsil" data-ptpay="${k.id}">Tahsilat ekle</button></div>` : ""}
+        <div class="g2" style="margin-top:8px"><button class="btn btn-ghost" data-ptedit="${k.id}">Düzenle</button><button class="btn btn-ghost" data-ptdel="${k.id}" style="color:var(--red)">Sil</button></div>
+        ${rows.length ? `<label class="fld">Tahsilat hareketleri</label><div class="group pay-group">${rows.map(r => `
+          <div class="row pay-row ${r.iptal ? "iptal" : ""}"><div class="ic th">✓</div><div class="mid"><div class="t1">${fmtTRY(r.tutar)}</div><div class="t2">${fmtDate(r.iso)} · ${esc(typeAd(r.tur, k))}${r.kim ? " · " + esc(r.kim) : ""}${r.duz ? " · düzenlendi" : ""}${r.iptal ? " · İPTAL" : ""}${r.legacy ? " · önceki tahsilat" : ""}</div></div>
+          ${r.iptal ? "" : `<div class="pay-acts"><button class="dev-del" data-payedit="${r.idx}" data-id="${k.id}">✎ Düzenle</button><button class="dev-del" data-paydel="${r.idx}" data-id="${k.id}" style="color:var(--red)">✕ İptal</button></div>`}</div>`).join("")}</div>` : ""}
+        <label class="fld">Takip günlüğü</label>
+        ${log.length ? `<ul class="hist">${log.map(g => `<li>${esc(ACT_AD[g.a] || g.a)}${g.d ? " · " + esc(g.d) : ""}<br/><span class="meta">${new Date(g.t).toLocaleString("tr-TR")}${g.k ? " · " + esc(g.k) : ""}</span></li>`).join("")}</ul>` : `<p class="meta">Henüz kayıt yok.</p>`}
+      </div>`, true);
+    document.getElementById("sheetClose").onclick = closeSheet;
+  }
+  function ptFormHtml(k, baslik) {
+    return `
+      <div class="sheet-card full">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center"><h2 style="flex:1;font-size:18px">${baslik}</h2><button class="btn btn-ghost" id="sheetClose">Vazgeç</button></div>
+        <label class="fld">Müşteri</label><input class="inp" id="ptMus" list="ptCust" value="${esc(k.musteri || "")}" placeholder="Müşteri adı" autocomplete="off" />
+        <datalist id="ptCust">${customers().map(c => `<option value="${esc(c.ad)}">`).join("")}</datalist>
+        <div class="row2"><div><label class="fld">Evrak türü</label><select class="inp" id="ptTur"><option value="cek" ${k.tur !== "senet" ? "selected" : ""}>Çek</option><option value="senet" ${k.tur === "senet" ? "selected" : ""}>Senet</option></select></div>
+          <div><label class="fld">Belge no</label><input class="inp" id="ptNo" value="${esc(k.belgeNo || "")}" /></div></div>
+        <div class="row2"><div><label class="fld">Tutar</label><input class="inp" id="ptTutar" inputmode="decimal" value="${k.tutar ? String(k.tutar).replace(".", ",") : ""}" placeholder="0,00" /></div>
+          <div><label class="fld">Vade tarihi</label><input class="inp" id="ptVade" type="date" value="${k.vade || ""}" /></div></div>
+        <div class="row2"><div><label class="fld">Protesto tarihi</label><input class="inp" id="ptPt" type="date" value="${k.protestoTarihi || todayISO()}" /></div>
+          <div><label class="fld">Sonraki takip</label><input class="inp" id="ptTakip" type="date" value="${k.takipTarihi || ""}" /></div></div>
+        <label class="fld">Banka / şube / ibraz yeri</label><input class="inp" id="ptBanka" value="${esc(k.banka || "")}" placeholder="Örn. X Bankası Kadıköy" />
+        <label class="fld">Protesto nedeni</label>${ptSelect("ptNeden", PT_NEDEN, k.neden || PT_NEDEN[0])}
+        <label class="fld">Takip durumu</label>${ptSelect("ptDurum", PT_DURUM, k.ptDurum || PT_DURUM[0])}
+        <label class="fld">Not</label><textarea class="inp" id="ptNot" rows="2">${esc(k.not || "")}</textarea>
+        <button class="btn btn-gold" id="ptSave" style="width:100%;margin-top:14px">Kaydet</button>
+      </div>`;
+  }
+  function openProtestoForm(id, pre) {
+    const k0 = id ? db.kayitlar.find(x => x.id === id) : null; if (id && !k0) return;
+    const k = k0 || Object.assign({}, pre || {});
+    openSheet(ptFormHtml(k, k0 ? "Protestolu evrakı düzenle" : "Protestolu çek / senet ekle"), true);
+    document.getElementById("sheetClose").onclick = () => k0 ? openProtesto(id) : closeSheet();
+    document.getElementById("ptSave").onclick = async () => {
+      const v = i => document.getElementById(i).value.trim();
+      const mus = v("ptMus"), tutar = parseMoney(v("ptTutar"));
+      if (!mus) return toast("Müşteri adı girin");
+      if (!(tutar > 0)) return toast("Tutarı girin");
+      const f = { musteri: mus, tur: v("ptTur"), belgeNo: v("ptNo"), tutar, vade: v("ptVade") || todayISO(), protestoTarihi: v("ptPt") || todayISO(), takipTarihi: v("ptTakip"), banka: v("ptBanka"), neden: v("ptNeden"), ptDurum: v("ptDurum"), not: v("ptNot") };
+      if (!k0) {
+        const rec = Object.assign({ id: uid(), tip: "protesto", tahsilTutar: 0, durum: "bekliyor", turKayit: "soz", kayitTarihi: todayISO(), ertelemeGecmisi: [], ertelemeSayisi: 0, taksitSayisi: 1, olusturan: ME() || "",
+          gecmis: [{ t: new Date().toISOString(), a: "protestoekle", d: `${ptTurAd(f)} · ${fmtTRY(tutar)}`, k: ME() || "" }] }, f);
+        db.kayitlar.push(rec); save(); render(); toast("Protestolu evrak kaydedildi"); openProtesto(rec.id);
+      } else {
+        if (f.tutar < (k0.tahsilTutar || 0) - 0.009) return toast("Tutar, tahsil edilenden küçük olamaz");
+        const ok = await mutateRecord(id, "Protesto düzenleme", rec => {
+          const eskiD = rec.ptDurum; Object.assign(rec, f);
+          rec.gecmis = rec.gecmis || [];
+          rec.gecmis.push({ t: new Date().toISOString(), a: "duzenlendi", d: "Protestolu evrak düzenlendi", k: ME() || "" });
+          if (eskiD && eskiD !== f.ptDurum) rec.gecmis.push({ t: new Date().toISOString(), a: "protestodurum", d: `${eskiD} → ${f.ptDurum}`, k: ME() || "" });
+          recalcPay(rec); return true;
+        });
+        if (ok) { toast("Güncellendi"); render(); openProtesto(id); }
+      }
+    };
+  }
+  function openPtNote(id) {
+    const k = db.kayitlar.find(x => x.id === id); if (!k) return;
+    openSheet(`
+      <div class="sheet-card">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center"><h2 style="flex:1;font-size:18px">Takip notu / durum</h2><button class="btn btn-ghost" id="sheetClose">Vazgeç</button></div>
+        <div class="meta" style="margin:6px 0">${esc(k.musteri)} · ${ptTurAd(k)}${k.belgeNo ? " " + esc(k.belgeNo) : ""} · kalan ${fmtTRY(ptKalan(k))}</div>
+        <label class="fld">Not (arama, ödeme sözü, işlem…)</label><textarea class="inp" id="pnNot" rows="3" placeholder="Örn. arandı, cuma ödeme sözü verdi"></textarea>
+        <label class="fld">Takip durumu</label>${ptSelect("pnDurum", PT_DURUM, k.ptDurum || PT_DURUM[0])}
+        <label class="fld">Sonraki takip tarihi</label><input class="inp" id="pnTakip" type="date" value="${k.takipTarihi || ""}" />
+        <button class="btn btn-gold" id="pnSave" style="width:100%;margin-top:14px">Kaydet</button>
+      </div>`);
+    document.getElementById("sheetClose").onclick = () => openProtesto(id);
+    document.getElementById("pnSave").onclick = async () => {
+      const not = document.getElementById("pnNot").value.trim(), durum = document.getElementById("pnDurum").value, takip = document.getElementById("pnTakip").value;
+      if (!not && durum === (k.ptDurum || PT_DURUM[0]) && takip === (k.takipTarihi || "")) return toast("Not yazın ya da durum/tarih değiştirin");
+      const ok = await mutateRecord(id, "Protesto takibi", rec => {
+        const now = new Date().toISOString(); rec.gecmis = rec.gecmis || [];
+        if (not) rec.gecmis.push({ t: now, a: "protestonot", d: not, k: ME() || "" });
+        if (durum !== (rec.ptDurum || PT_DURUM[0])) { rec.gecmis.push({ t: now, a: "protestodurum", d: `${rec.ptDurum || PT_DURUM[0]} → ${durum}`, k: ME() || "" }); rec.ptDurum = durum; }
+        rec.takipTarihi = takip || ""; return true;
+      });
+      if (ok) { toast("Takip kaydedildi"); render(); openProtesto(id); }
+    };
+  }
+  function openPtPay(id) {
+    const k = db.kayitlar.find(x => x.id === id); if (!k) return;
+    openSheet(`
+      <div class="sheet-card">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center"><h2 style="flex:1;font-size:18px">Tahsilat ekle</h2><button class="btn btn-ghost" id="sheetClose">Vazgeç</button></div>
+        <div class="meta" style="margin:6px 0">${esc(k.musteri)} · ${ptTurAd(k)}${k.belgeNo ? " " + esc(k.belgeNo) : ""} · kalan ${fmtTRY(ptKalan(k))}</div>
+        <label class="fld">Tahsil edilen tutar</label><input class="inp" id="ppTutar" inputmode="decimal" value="${String(ptKalan(k)).replace(".", ",")}" />
+        <label class="fld">Tahsil tarihi</label><input class="inp" id="ppTarih" type="date" value="${todayISO()}" />
+        <label class="fld">Ödeme türü</label><select class="inp" id="ppTur">${TYPES.map(t => `<option value="${t.id}" ${t.id === "nakit" ? "selected" : ""}>${t.ad}</option>`).join("")}</select>
+        <button class="btn btn-tahsil" id="ppSave" style="width:100%;margin-top:14px">Tahsilatı kaydet</button>
+      </div>`);
+    document.getElementById("sheetClose").onclick = () => openProtesto(id);
+    document.getElementById("ppSave").onclick = async () => {
+      const amt = parseMoney(document.getElementById("ppTutar").value), tarih = document.getElementById("ppTarih").value, tur = document.getElementById("ppTur").value;
+      if (!(amt > 0)) return toast("Tutarı girin");
+      if (amt > ptKalan(k) + 0.009) return toast("Tutar, kalan bakiyeyi (" + fmtTRY(ptKalan(k)) + ") aşamaz");
+      const ok = await mutateRecord(id, "Protesto tahsilatı", rec => {
+        const kalan = ptKalan(rec); if (amt > kalan + 0.009) return false;
+        rec.gecmis = rec.gecmis || [];
+        rec.gecmis.push({ t: new Date().toISOString(), a: (kalan - amt <= 0.009) ? "tahsil" : "kismi", d: `${fmtTRY(amt)} · ${typeAd(tur, rec)}`, tutar: amt, tarih: tarih || todayISO(), tur, k: ME() || "" });
+        recalcPay(rec); return true;
+      });
+      if (ok) { toast("Tahsilat kaydedildi"); render(); openProtesto(id); }
+    };
+  }
+  async function ptDelete(id) {
+    if (!(await guardDelete())) return;
+    if (!confirm("Bu protestolu evrak kaydı silinsin mi? (Silinenler kutusundan geri getirilebilir.)")) return;
+    pushUndo("Silme");
+    const r = db.kayitlar.find(x => x.id === id); if (!r) return;
+    r.silindi = true; (r.gecmis = r.gecmis || []).push({ t: new Date().toISOString(), a: "silindi", d: fmtTRY(r.tutar) });
+    save(); closeSheet(); render(); toast("Kayıt silindi", UNDO);
+  }
+  function ptCsv() {
+    const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`, l = ptList();
+    const lines = [["Müşteri", "Tür", "Belge no", "Banka / ibraz yeri", "Vade", "Protesto tarihi", "Neden", "Durum", "Tutar", "Tahsil", "Kalan", "Sonraki takip", "Son not"].map(q).join(";")]
+      .concat(l.map(k => [k.musteri, ptTurAd(k), k.belgeNo, k.banka, fmtDate(k.vade), fmtDate(k.protestoTarihi), k.neden, ptEtiket(k), String(k.tutar).replace(".", ","), String(k.tahsilTutar || 0).replace(".", ","), String(ptKalan(k)).replace(".", ","), k.takipTarihi ? fmtDate(k.takipTarihi) : "", ptSonNot(k)].map(q).join(";")));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `protestolu-evraklar-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast(l.length + " evrak indirildi");
+  }
+  function ptImg() {
+    const l = ptList(), ac = protestolar().filter(ptAcik), lim = l.slice(0, 80);
+    openShare(todayISO(), [], "Protestolu evraklar", logo => drawTableImage({
+      baslik: "PROTESTOLU ÇEK / SENET LİSTESİ", alt: `${PT_FILTERS.find(f => f[0] === ptFilter)[1]} · ${l.length} evrak${l.length > lim.length ? " (ilk 80)" : ""} · ${fmtDate(todayISO())}`,
+      kolonlar: [{ ad: "Müşteri", w: 30 }, { ad: "Evrak", w: 22 }, { ad: "Protesto", w: 14 }, { ad: "Durum", w: 18 }, { ad: "Kalan", w: 16, sag: 1 }],
+      satirlar: lim.map(k => [{ t: k.musteri, t2: k.takipTarihi && ptAcik(k) ? "Takip: " + fmtDate(k.takipTarihi) : "" }, `${ptTurAd(k)}${k.belgeNo ? " " + k.belgeNo : ""}`, fmtDate(k.protestoTarihi), ptEtiket(k), { t: fmtTRY(ptKalan(k)), b: 1, c: ptAcik(k) ? "#8b2e2e" : "#1f7a4d" }]),
+      ozet: [["Açık evrak", String(ac.length)], ["Açık tutar", fmtTRY(round2(ac.reduce((a, k) => a + ptKalan(k), 0))), "#ffb4a8"], ["Takip günü gelen", String(ac.filter(ptTakipGelen).length)]]
+    }, logo));
+  }
+  /* tıklamalar (liste, özet kartı, sihirli düğmeler) */
+  document.addEventListener("click", e => {
+    const t = e.target.closest ? e.target : null; if (!t) return;
+    let b;
+    if ((b = t.closest("[data-ptnote]"))) { e.stopPropagation(); return openPtNote(b.dataset.ptnote); }
+    if ((b = t.closest("[data-ptpay]"))) { e.stopPropagation(); return openPtPay(b.dataset.ptpay); }
+    if ((b = t.closest("[data-ptedit]"))) return openProtestoForm(b.dataset.ptedit);
+    if ((b = t.closest("[data-ptdel]"))) return ptDelete(b.dataset.ptdel);
+    if ((b = t.closest("[data-ptf]"))) { ptFilter = b.dataset.ptf; return renderKeep(); }
+    if (t.closest("#ptAdd")) return openProtestoForm(null);
+    if (t.closest("#ptCsv")) return ptCsv();
+    if (t.closest("#ptImg")) return ptImg();
+    if (t.closest("#ptOzet")) { view = "protesto"; return render(); }
+    if ((b = t.closest("[data-ptopen]"))) return openProtesto(b.dataset.ptopen);
+  }, true);
+  { const _od = openDetail; openDetail = function (k) { return (k && k.tip === "protesto") ? openProtesto(k.id) : _od.apply(this, arguments); }; }
+  /* üç bölmeli Müşteri anahtarı: Müşteriler | Protesto | Rapor */
+  function segMR(active) {
+    const items = [["musteri", "Müşteriler"], ["protesto", "Protesto"], ["rapor", "Rapor"]];
+    return `<div class="seg" role="tablist" data-key="mr" data-idx="${items.findIndex(x => x[0] === active)}" style="margin-bottom:12px"><i class="gi"></i>${items.map(([id, ad]) => `<button data-view="${id}" class="${active === id ? "on" : ""}" role="tab">${ad}</button>`).join("")}</div>`;
+  }
+
+  /* qrcode-generator (MIT) */
+  /* qrcode-generator 1.4.4 · (c) Kazuhiko Arase · MIT License · https://github.com/kazuhikoarase/qrcode-generator */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+  /* ================= KOLAY KATILIM: DAVET KODU · QR · SAĞLAM BAĞLANTI · KATILIM YÖNLENDİRMESİ ================= */
+  const INV_ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", INV_KEY = "kirtasiye_davetler", TIP_KEY = "kirtasiye_ipucu";
+  const invFmt = c => String(c).slice(0, 4) + "-" + String(c).slice(4);
+  const invNorm = t => String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const invLink = code => `${location.origin}${location.pathname}?k=${code}`;
+  const isInApp = () => /FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|WhatsApp|; wv\)/i.test(navigator.userAgent || "");
+  const invAll = () => { try { return JSON.parse(localStorage.getItem(INV_KEY) || "[]"); } catch (e) { return []; } };
+  const invList = () => invAll().filter(x => x.id === DEFTER_ID && x.exp > Date.now());
+  const invSave = l => { try { localStorage.setItem(INV_KEY, JSON.stringify(l.filter(x => x.exp > Date.now()))); } catch (e) {} };
+  function qrSvg(text) { try { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ""; } }
+  const invCode = () => { const a = new Uint8Array(8); crypto.getRandomValues(a); return [...a].map(x => INV_ALPHA[x % INV_ALPHA.length]).join(""); };
+  const dvRef = code => fbm.doc(fbDb, "defterler", "dv_" + code, "ayar", "davet");
+  async function createInvite(days) {
+    if (!DEFTER_ID || !cloudOn) throw new Error("İnternet bağlantısı gerekli");
+    const code = invCode(), exp = Date.now() + days * 864e5;
+    await fbm.setDoc(dvRef(code), { d: JSON.stringify({ id: DEFTER_ID, ad: db.magaza, exp, by: ME() || "" }), u: fbm.serverTimestamp() });
+    invSave(invAll().concat([{ code, exp, id: DEFTER_ID }]));
+    return { code, exp };
+  }
+  async function revokeInvite(code) {
+    try { await fbm.deleteDoc(dvRef(code)); } catch (e) {}
+    invSave(invAll().filter(x => x.code !== code));
+  }
+  async function resolveInvite(raw) {
+    const code = invNorm(raw);
+    if (code.length !== 8) throw new Error("Davet kodu 8 karakterdir (örn. K7M4-X9QP)");
+    if (!(await cloudInit())) throw new Error("Bağlantı kurulamadı. İnterneti kontrol edin.");
+    if (!fbAuth.currentUser) { try { if (fbAuth.authStateReady) await fbAuth.authStateReady(); } catch (e) {} if (!fbAuth.currentUser) await fbm.signInAnonymously(fbAuth); }
+    let snap; try { snap = await fbm.getDocFromServer(dvRef(code)); } catch (e) { throw new Error("Kod doğrulanamadı: " + fbErr(e)); }
+    if (!snap.exists()) throw new Error("Kod bulunamadı. Doğru yazdığınızdan emin olun.");
+    let o = null; try { o = JSON.parse(snap.data().d); } catch (e) {}
+    if (!o || !o.id) throw new Error("Kod geçersiz.");
+    if (!o.exp || o.exp < Date.now()) throw new Error("Bu davet kodunun süresi dolmuş. Yöneticiden yeni kod isteyin.");
+    return o;
+  }
+  function finishJoin(id) {
+    try { localStorage.setItem(ID_KEY, id); localStorage.setItem(JOIN_KEY, String(Date.now())); localStorage.setItem(TIP_KEY, "1"); }
+    catch (e) { return toast("Tarayıcı kaydı engelliyor (gizli sekme olabilir)"); }
+    history.replaceState(null, "", location.pathname + "#d=" + id);
+    location.reload();
+  }
+  /* kod, davet bağlantısı (?k=), defter bağlantısı (?d= / #d=) ya da ham defter kodu: hangisi yapıştırılırsa katılır */
+  async function joinAny(text, setMsg) {
+    const t = String(text || "").trim(), say = m => { if (setMsg) setMsg(m); else toast(m); };
+    if (!t) return say("Davet kodunu ya da bağlantıyı yazın");
+    const kq = t.match(/[?&]k=([A-Za-z0-9-]{8,10})/), dq = t.match(/[#&?]d=([A-Za-z0-9_-]{16,})/), raw = /^[A-Za-z0-9_-]{16,}$/.test(t) ? [0, t] : null;
+    try {
+      if (dq || raw) return finishJoin((dq || raw)[1]);
+      say("Kod doğrulanıyor…");
+      const o = await resolveInvite(kq ? kq[1] : t);
+      say(`“${o.ad || "Defter"}” defterine katılınıyor…`);
+      finishJoin(o.id);
+    } catch (e) { say(e.message || "Katılınamadı"); }
+  }
+  function welcomeStart() {
+    let n = 0;
+    try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); n = r && Array.isArray(r.kayitlar) ? r.kayitlar.filter(k => !k.silindi).length : 0; } catch (e) {}
+    document.getElementById("app").innerHTML = `
+      <div style="min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px">
+        <div class="panel" style="max-width:440px;width:100%;padding:22px">
+          <div style="font-size:11px;letter-spacing:.18em;color:var(--mute);font-weight:700;text-align:center">ÖDEME DEFTERİ</div>
+          <h2 style="text-align:center;margin:8px 0 4px;font-size:22px">Defterinize katılın</h2>
+          <p class="meta" style="text-align:center;margin-bottom:14px">Yöneticinizin gönderdiği <b>davet kodunu</b> (örn. <b>K7M4-X9QP</b>) ya da bağlantıyı yazın.</p>
+          <input class="inp" id="wCode" placeholder="Davet kodu veya bağlantı" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" style="font-size:20px;text-align:center;letter-spacing:.06em;font-weight:700" />
+          <button class="btn btn-gold" id="wJoin" style="width:100%;margin-top:10px;min-height:50px;font-size:17px">Katıl</button>
+          <button class="btn btn-ghost" id="wPaste" style="width:100%;margin-top:8px">📋 Panodan yapıştır</button>
+          <div id="wMsg" class="meta" role="alert" aria-live="polite" style="min-height:22px;margin-top:8px;text-align:center"></div>
+          <details style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px">
+            <summary class="meta" style="cursor:pointer;text-align:center">Defteriniz yok mu? (yalnızca yönetici için)</summary>
+            <p class="meta" style="margin:8px 0">Çalışanlar bunu <b>seçmesin</b>: boş yeni bir defter açılır. Davet kodunu yöneticinizden isteyin.</p>
+            <button class="btn btn-ghost" id="wNew" style="width:100%">Yeni ortak defter oluştur</button>
+            ${n ? `<p class="meta" style="margin-top:6px;text-align:center">Bu cihazdaki <b>${n}</b> kayıt yeni defter içine aktarılacak.</p>` : ""}
+          </details>
+        </div>
+      </div>`;
+    const inp = document.getElementById("wCode"), msg = document.getElementById("wMsg"), setMsg = m => { msg.textContent = m; };
+    const go = () => { const b = document.getElementById("wJoin"); b.disabled = true; Promise.resolve(joinAny(inp.value, setMsg)).finally(() => { b.disabled = false; }); };
+    inp.addEventListener("input", () => { const v = inp.value; if (/^[A-Za-z0-9\s-]{0,10}$/.test(v)) { const c = invNorm(v).slice(0, 8); inp.value = c.length > 4 ? c.slice(0, 4) + "-" + c.slice(4) : c; } msg.textContent = ""; });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    document.getElementById("wJoin").onclick = go;
+    document.getElementById("wPaste").onclick = async () => {
+      try { const t = await navigator.clipboard.readText(); if (!t) return setMsg("Panoda metin yok"); inp.value = t.trim(); inp.dispatchEvent(new Event("input")); go(); }
+      catch (e) { setMsg("Pano okunamadı. Kodu elle yazın ya da kutuya uzun basıp yapıştırın."); inp.focus(); }
+    };
+    document.getElementById("wNew").onclick = createDefter;
+    if (INVITE_Q) { inp.value = INVITE_Q; inp.dispatchEvent(new Event("input")); go(); }
+  }
+  /* defterli cihazda ?k=KOD bağlantısı açılırsa */
+  async function deepInvite() {
+    const clean = () => history.replaceState(null, "", location.pathname + "#d=" + DEFTER_ID);
+    try { const o = await resolveInvite(INVITE_Q); if (o.id !== DEFTER_ID && confirm(`Bu cihaz başka bir deftere bağlı.\n“${o.ad || "Defter"}” defterine geçilsin mi?`)) return finishJoin(o.id); }
+    catch (e) { toast(e.message || "Davet kodu açılamadı"); }
+    clean();
+  }
+  /* ---- Davet penceresi (kod + QR) ---- */
+  let invDays = 3;
+  const invKalan = exp => { const ms = exp - Date.now(), g = Math.floor(ms / 864e5), s = Math.floor((ms % 864e5) / 36e5); return g > 0 ? `${g} gün ${s} saat kaldı` : `${Math.max(1, s)} saat kaldı`; };
+  function inviteCardHtml(v) {
+    const link = invLink(v.code), wa = "https://wa.me/?text=" + encodeURIComponent(`${db.magaza} ödeme defterine katılmak için bağlantıya dokunun:\n${link}\n\nYa da siteyi açıp davet kodunu yazın: ${invFmt(v.code)}\n(${invKalan(v.exp)})`);
+    return `<div class="panel inv-card" data-code="${v.code}">
+      <div class="inv-code">${invFmt(v.code)}</div>
+      <div class="meta" style="text-align:center">${invKalan(v.exp)} · kod yazılarak ya da QR okutularak katılınır</div>
+      <div class="inv-qr" aria-label="Davet QR kodu">${qrSvg(link)}</div>
+      <div class="g2"><a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${icon("msg")} WhatsApp'la gönder</a><button class="btn btn-ghost" data-invcopy="${v.code}">Bağlantıyı kopyala</button></div>
+      <button class="btn btn-ghost" data-invdel="${v.code}" style="width:100%;margin-top:8px;color:var(--red)">Kodu iptal et</button>
+    </div>`;
+  }
+  function openInviteSheet() {
+    if (!DEFTER_ID) return toast("Önce bir ortak defterle bağlanın");
+    const list = invList().sort((a, b) => b.exp - a.exp);
+    openSheet(`
+      <div class="sheet-card full">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1;font-size:18px">Kullanıcı ekle</h2><button class="btn btn-ghost" id="sheetClose">Kapat</button></div>
+        <p class="meta" style="margin:8px 0">Yeni kullanıcıya <b>8 karakterlik davet kodu</b> verin: siteyi açıp koda yazması yeter. Bağlantı gönderirseniz tek dokunuşla katılır. QR'ı telefonunun kamerasıyla okutabilir.</p>
+        <div class="chips" id="invDays" style="margin:6px 0">${[[1, "1 gün"], [3, "3 gün"], [7, "7 gün"]].map(([d, ad]) => `<button class="chip ${invDays === d ? "on" : ""}" data-invd="${d}">${ad} geçerli</button>`).join("")}</div>
+        <button class="btn btn-gold" id="invNew" style="width:100%;min-height:50px">🔑 Yeni davet kodu oluştur</button>
+        <div id="invMsg" class="meta" role="alert" style="min-height:20px;margin-top:6px"></div>
+        ${list.map(inviteCardHtml).join("")}
+        <label class="fld">Kalıcı bağlantı</label>
+        <p class="meta" style="margin:0 0 6px">Süresiz çalışır ve defterin tamamını açar; yalnızca güvendiğiniz kişilere verin.</p>
+        <input class="inp" id="invPerm" readonly value="${esc(shareLink())}" onclick="this.select()" />
+        <button class="btn btn-ghost" id="invPermCopy" style="width:100%;margin-top:8px">Kalıcı bağlantıyı kopyala</button>
+      </div>`, true);
+    document.getElementById("sheetClose").onclick = closeSheet;
+    document.querySelectorAll("[data-invd]").forEach(b => b.onclick = () => { invDays = +b.dataset.invd; document.querySelectorAll("[data-invd]").forEach(x => x.classList.toggle("on", x === b)); });
+    document.getElementById("invNew").onclick = async () => {
+      const m = document.getElementById("invMsg"), btn = document.getElementById("invNew"); btn.disabled = true; m.textContent = "Oluşturuluyor…";
+      try { await createInvite(invDays); openInviteSheet(); } catch (e) { m.textContent = e.message || "Oluşturulamadı"; btn.disabled = false; }
+    };
+    document.querySelectorAll("[data-invdel]").forEach(b => b.onclick = async () => { if (!confirm("Bu davet kodu iptal edilsin mi? Kodu kullanamaz.")) return; await revokeInvite(b.dataset.invdel); toast("Davet kodu iptal edildi"); openInviteSheet(); });
+    document.querySelectorAll("[data-invcopy]").forEach(b => b.onclick = async () => { const l = invLink(b.dataset.invcopy); try { await navigator.clipboard.writeText(l); toast("Bağlantı kopyalandı"); } catch (e) { prompt("Bağlantıyı kopyalayın:", l); } });
+    document.getElementById("invPermCopy").onclick = async () => { try { await navigator.clipboard.writeText(shareLink()); toast("Bağlantı kopyalandı"); } catch (e) { prompt("Bağlantıyı kopyalayın:", shareLink()); } };
+  }
+  /* ---- Katıldıktan sonra yönlendirme ---- */
+  function joinTipCard() {
+    let f = false; try { f = DEFTER_ID && localStorage.getItem(TIP_KEY) === "1"; } catch (e) {}
+    if (!f) return "";
+    return `<div class="join-tip" id="joinTip" role="status"><div style="flex:1;min-width:0"><b>✓ ${esc(db.magaza)} defterine katıldınız</b><div class="meta">${isInApp() ? "⚠️ Uygulama içi tarayıcıdasınız: kalıcı olması için bağlantıyı Chrome/Safari'de açın." : "Hızlı erişim için ana ekrana ekleyin."}</div></div><button class="btn btn-ghost" id="jtHow">Nasıl?</button><button class="dev-del" id="jtOk" aria-label="Kapat">✕</button></div>`;
+  }
+  function openJoinTips() {
+    openSheet(`
+      <div class="sheet-card full">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center"><h2 style="flex:1;font-size:18px">Uygulama gibi kullanın</h2><button class="btn btn-ghost" id="sheetClose">Kapat</button></div>
+        <div class="panel" style="padding:12px;margin:10px 0"><b>Android (Chrome)</b><p class="meta" style="margin:4px 0 0">Sağ üst <b>⋮</b> menüsü → <b>Ana ekrana ekle</b> / <b>Uygulamayı yükle</b>.</p></div>
+        <div class="panel" style="padding:12px;margin:10px 0"><b>iPhone (Safari)</b><p class="meta" style="margin:4px 0 0">Alttaki <b>Paylaş</b> düğmesi → <b>Ana Ekrana Ekle</b>.<br/>Not: iPhone'da ana ekran uygulaması ayrı çalışır; ilk açılışta <b>davet kodunu</b> bir kez daha yazmanız gerekir. Yöneticiden yeni kod isteyin.</p></div>
+        <div class="panel" style="padding:12px;margin:10px 0"><b>WhatsApp / Instagram içinden açtıysanız</b><p class="meta" style="margin:4px 0 0">Sağ üstteki <b>⋮</b> → <b>Tarayıcıda aç</b> deyin; böylece kayıtlı kalır ve ana ekrana ekleyebilirsiniz.</p></div>
+        <button class="btn btn-gold" id="jtDone" style="width:100%">Anladım</button>
+      </div>`, true);
+    document.getElementById("sheetClose").onclick = closeSheet;
+    document.getElementById("jtDone").onclick = () => { try { localStorage.removeItem(TIP_KEY); } catch (e) {} closeSheet(); render(); };
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest("#jtOk")) { try { localStorage.removeItem(TIP_KEY); } catch (er) {} render(); }
+    else if (t.closest("#jtHow")) openJoinTips();
+  });
+
   /* ---------- BAŞLAT ---------- */
   applyTheme();
   if (cloudReady() && !DEFTER_ID) {
@@ -5464,7 +5889,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     if (!DEFTER_ID) scheduleRollover(1500);
     if (DEFTER_ID) {
       /* Adres çubuğunda kod kalsın: "Ana ekrana ekle" yapılınca defter bağlantısı korunur */
-      if (!location.hash.includes(DEFTER_ID)) history.replaceState(null, "", location.pathname + location.search + "#d=" + DEFTER_ID);
+      history.replaceState(null, "", location.pathname + "#d=" + DEFTER_ID); /* ?d= / ?k= sorgusu temizlenir, kod adres çubuğunda kalır */
+      if (INVITE_Q) setTimeout(deepInvite, 900);
       registerCurrentLedger();
       startCloud();
       let tries = 0;
