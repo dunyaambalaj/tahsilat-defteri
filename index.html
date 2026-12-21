@@ -6014,19 +6014,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       F("xl/styles.xml", X_STYLES), ...sheets.map((s, i) => F(`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s.rows, s.widths)))
     ]);
   }
+/* tiny-inflate · (c) Devon Govett · MIT License */
+const tinfl = (function () { var module = {}; 
+var TINF_OK=0,TINF_DATA_ERROR=-3;function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}function Data(e,t){this.source=e,this.sourceIndex=0,this.tag=0,this.bitcount=0,this.dest=t,this.destLen=0,this.ltree=new Tree,this.dtree=new Tree}var sltree=new Tree,sdtree=new Tree,length_bits=new Uint8Array(30),length_base=new Uint16Array(30),dist_bits=new Uint8Array(30),dist_base=new Uint16Array(30),clcidx=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),code_tree=new Tree,lengths=new Uint8Array(320);function tinf_build_bits_base(e,t,n,r){var s,i;for(s=0;s<n;++s)e[s]=0;for(s=0;s<30-n;++s)e[s+n]=s/n|0;for(i=r,s=0;s<30;++s)t[s]=i,i+=1<<e[s]}function tinf_build_fixed_trees(e,t){var n;for(n=0;n<7;++n)e.table[n]=0;for(e.table[7]=24,e.table[8]=152,e.table[9]=112,n=0;n<24;++n)e.trans[n]=256+n;for(n=0;n<144;++n)e.trans[24+n]=n;for(n=0;n<8;++n)e.trans[168+n]=280+n;for(n=0;n<112;++n)e.trans[176+n]=144+n;for(n=0;n<5;++n)t.table[n]=0;for(t.table[5]=32,n=0;n<32;++n)t.trans[n]=n}var offs=new Uint16Array(16);function tinf_build_tree(e,t,n,r){var s,i;for(s=0;s<16;++s)e.table[s]=0;for(s=0;s<r;++s)e.table[t[n+s]]++;for(e.table[0]=0,i=0,s=0;s<16;++s)offs[s]=i,i+=e.table[s];for(s=0;s<r;++s)t[n+s]&&(e.trans[offs[t[n+s]]++]=s)}function tinf_getbit(e){e.bitcount--||(e.tag=e.source[e.sourceIndex++],e.bitcount=7);var t=1&e.tag;return e.tag>>>=1,t}function tinf_read_bits(e,t,n){if(!t)return n;for(;e.bitcount<24;)e.tag|=e.source[e.sourceIndex++]<<e.bitcount,e.bitcount+=8;var r=e.tag&65535>>>16-t;return e.tag>>>=t,e.bitcount-=t,r+n}function tinf_decode_symbol(e,t){for(;e.bitcount<24;)e.tag|=e.source[e.sourceIndex++]<<e.bitcount,e.bitcount+=8;var n=0,r=0,s=0,i=e.tag;do{r=2*r+(1&i),i>>>=1,++s,n+=t.table[s],r-=t.table[s]}while(r>=0);return e.tag=i,e.bitcount-=s,t.trans[n+r]}function tinf_decode_trees(e,t,n){var r,s,i,a,o,_;for(r=tinf_read_bits(e,5,257),s=tinf_read_bits(e,5,1),i=tinf_read_bits(e,4,4),a=0;a<19;++a)lengths[a]=0;for(a=0;a<i;++a){var f=tinf_read_bits(e,3,0);lengths[clcidx[a]]=f}for(tinf_build_tree(code_tree,lengths,0,19),o=0;o<r+s;){var d=tinf_decode_symbol(e,code_tree);switch(d){case 16:var b=lengths[o-1];for(_=tinf_read_bits(e,2,3);_;--_)lengths[o++]=b;break;case 17:for(_=tinf_read_bits(e,3,3);_;--_)lengths[o++]=0;break;case 18:for(_=tinf_read_bits(e,7,11);_;--_)lengths[o++]=0;break;default:lengths[o++]=d}}tinf_build_tree(t,lengths,0,r),tinf_build_tree(n,lengths,r,s)}function tinf_inflate_block_data(e,t,n){for(;;){var r,s,i,a,o=tinf_decode_symbol(e,t);if(256===o)return TINF_OK;if(o<256)e.dest[e.destLen++]=o;else for(r=tinf_read_bits(e,length_bits[o-=257],length_base[o]),s=tinf_decode_symbol(e,n),a=i=e.destLen-tinf_read_bits(e,dist_bits[s],dist_base[s]);a<i+r;++a)e.dest[e.destLen++]=e.dest[a]}}function tinf_inflate_uncompressed_block(e){for(var t,n;e.bitcount>8;)e.sourceIndex--,e.bitcount-=8;if((t=256*(t=e.source[e.sourceIndex+1])+e.source[e.sourceIndex])!==(65535&~(256*e.source[e.sourceIndex+3]+e.source[e.sourceIndex+2])))return TINF_DATA_ERROR;for(e.sourceIndex+=4,n=t;n;--n)e.dest[e.destLen++]=e.source[e.sourceIndex++];return e.bitcount=0,TINF_OK}function tinf_uncompress(e,t){var n,r,s=new Data(e,t);do{switch(n=tinf_getbit(s),tinf_read_bits(s,2,0)){case 0:r=tinf_inflate_uncompressed_block(s);break;case 1:r=tinf_inflate_block_data(s,sltree,sdtree);break;case 2:tinf_decode_trees(s,s.ltree,s.dtree),r=tinf_inflate_block_data(s,s.ltree,s.dtree);break;default:r=TINF_DATA_ERROR}if(r!==TINF_OK)throw new Error("Data error")}while(!n);return s.destLen<s.dest.length?"function"==typeof s.dest.slice?s.dest.slice(0,s.destLen):s.dest.subarray(0,s.destLen):s.dest}tinf_build_fixed_trees(sltree,sdtree),tinf_build_bits_base(length_bits,length_base,4,3),tinf_build_bits_base(dist_bits,dist_base,2,1),length_bits[28]=0,length_base[28]=258,module.exports=tinf_uncompress;; return module.exports; })();
+
   /* ---- .xlsx okuma ---- */
-  async function inflateRaw(u8) { const ds = new DecompressionStream("deflate-raw"), w = ds.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(ds.readable).arrayBuffer()); }
+  async function inflateRaw(u8, usz) {
+    if (typeof DecompressionStream === "function") { const ds = new DecompressionStream("deflate-raw"), w = ds.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(ds.readable).arrayBuffer()); }
+    const out = new Uint8Array(usz); tinfl(u8, out); return out; /* eski tarayıcılar (iOS < 16.4) için yedek açıcı */
+  }
   async function unzipXlsx(buf) {
     const u8 = new Uint8Array(buf), dv = new DataView(buf); let e = u8.length - 22;
     while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
     if (e < 0) throw new Error("Bu bir Excel (.xlsx) dosyası değil");
     const n = dv.getUint16(e + 10, true), dec = new TextDecoder(), out = {}; let p = dv.getUint32(e + 16, true);
     for (let i = 0; i < n; i++) {
-      const method = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+      const method = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), usz = dv.getUint32(p + 24, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
       p += 46 + nl + el + cl;
       if (!/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/.test(name)) continue;
       const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.subarray(ds, ds + csz);
-      out[name] = dec.decode(method === 0 ? raw : await inflateRaw(raw));
+      out[name] = dec.decode(method === 0 ? raw : await inflateRaw(raw, usz));
     }
     return out;
   }
@@ -6067,7 +6074,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const D_ODE = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan"], tur: ["ödemetürü", "odemeturu", "tür", "tur"], tutar: ["tutar", "bakiye"], vade: ["vadetarihi", "vade", "sözvade"], kayit: ["kayıttarihi", "kayit"], tahsil: ["tahsiledilen", "tahsiltutar", "ödenen", "odenen"], tahsilT: ["tahsiltarihi"], belge: ["belgeno", "belge", "çek", "senet"], telefon: ["telefon", "tel"], not: ["not", "açıklama"] };
   const D_PRO = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan"], tur: ["evrakturu", "evraktürü", "tür", "tur"], belge: ["belgeno", "belge"], tutar: ["tutar"], vade: ["vadetarihi", "vade"], pt: ["protestotarihi", "protesto"], banka: ["banka", "şube", "ibraz"], neden: ["protestonedeni", "neden"], durum: ["takipdurumu", "durum"], takip: ["sonrakitakip", "takip"], tahsil: ["tahsiledilen", "tahsil", "ödenen"], not: ["not", "açıklama"] };
   const findSheet = (sh, ...names) => { const k = Object.keys(sh).find(n => names.includes(nH(n))); return k ? sh[k] : null; };
+  const XL_MAX = 2000;
   function planImport(sh) {
+    const rowsN = Object.values(sh).reduce((a, r) => a + Math.max(0, (r || []).length - 1), 0);
+    if (rowsN > XL_MAX) throw new Error(`Bu dosyada ${rowsN} satır var; tek seferde en fazla ${XL_MAX} satır aktarılabilir. Dosyayı bölüp ayrı ayrı aktarın.`);
     const plan = { musteri: [], odeme: [], prot: [], hata: [], atla: 0, yeniM: 0, guncM: 0 }, bad = (s, r, m) => plan.hata.push(`${s} satır ${r}: ${m}`), seen = new Set();
     const isEx = a => /^örnek/i.test(String(a || "").trim());
     const sm = findSheet(sh, "müşteriler", "musteriler", "müşteri"), so = findSheet(sh, "ödemeler", "odemeler", "kayıtlar", "alacaklar"), sp = findSheet(sh, "protestolu", "protesto", "protestoluevraklar");
