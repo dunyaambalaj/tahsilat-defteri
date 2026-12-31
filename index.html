@@ -1292,6 +1292,78 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     .cust-cards .card .name-row:empty { display: none; }
     #wMsg { white-space: pre-line; text-align: left; }
     .acts .btn-icon { padding: 0 !important; width: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+
+    /* ===== v18: rapor anahtarı · tek yerleşimli işlem pencereleri · yeni görünümler (Fiş, Gazete) ===== */
+    .rp-seg button { flex: 1 1 0; min-width: 0; padding: 9px 2px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sheet-card.fsheet { box-sizing: border-box; display: flex; flex-direction: column; max-height: min(92vh, 800px); overflow-y: auto; padding: 14px 18px calc(18px + var(--safe-bot)); }
+    .sheet-card.fsheet:not(.fsheet-long) { min-height: min(70vh, 560px); }
+    .sheet-card.fsheet-long { max-height: 94vh; min-height: min(86vh, 760px); }
+    .fsheet .fhead { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; flex: 0 0 auto; }
+    .fsheet .fhead h2 { flex: 1; min-width: 0; margin: 0; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; font-weight: 700; }
+    .fsheet .fhead .btn { flex: 0 0 auto; width: auto; min-height: 44px; padding: 8px 16px; margin: 0; }
+    .fsheet .fld { margin: 14px 0 6px; }
+    .fsheet .inp { box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; font-size: 16px; }
+    .fsheet textarea.inp { min-height: 84px; }
+    .fsheet .row2 { gap: 10px; }
+    .fsheet .fsave { width: 100%; min-height: 52px; margin: 0 !important; padding: 0 !important; font-size: 16px; flex: 0 0 auto; }
+    .fsheet .fgap { flex: 1 1 0; min-height: 18px; }
+
+    /* ---------- FİŞ: makbuz şeridi, kesik çizgi, daktilo yazısı ---------- */
+    html[data-look="fis"] { --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Courier New", monospace; }
+    html[data-look="fis"] .page { background: color-mix(in srgb, var(--paper) 90%, #8a8a8a); }
+    html[data-look="fis"] header.leather { background: var(--sheet); color: var(--ink); border-bottom: 2px dashed var(--ink); box-shadow: none; font-family: var(--mono); }
+    html[data-look="fis"] header.leather .brandrow div[style*="letter-spacing"] { color: var(--mute) !important; }
+    html[data-look="fis"] #syncDot { filter: brightness(.6) saturate(1.4); }
+    html[data-look="fis"] .brand-mark, html[data-look="fis"] .hbtn { background: var(--sheet); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: none; }
+    html[data-look="fis"] .card, html[data-look="fis"] .panel, html[data-look="fis"] .group, html[data-look="fis"] .kpi, html[data-look="fis"] .sum, html[data-look="fis"] .hero, html[data-look="fis"] .m-wrap, html[data-look="fis"] .mini-day { background: var(--sheet); border: 0; border-left: 2px dashed var(--line); border-right: 2px dashed var(--line); border-radius: 2px; box-shadow: 0 1px 0 rgba(0,0,0,.1), 0 12px 16px -12px rgba(0,0,0,.4); }
+    html[data-look="fis"] .card-mid, html[data-look="fis"] .card-amt, html[data-look="fis"] .card-foot { border-top: 1px dashed var(--line); padding-top: 8px; }
+    html[data-look="fis"] .amt, html[data-look="fis"] .sum .v, html[data-look="fis"] .hero-big, html[data-look="fis"] .name-row, html[data-look="fis"] .v, html[data-look="fis"] .kpi .v, html[data-look="fis"] .inv-code { font-family: var(--mono); letter-spacing: -.01em; }
+    html[data-look="fis"] .btn { border-radius: 2px; border: 2px solid var(--ink); box-shadow: none; font-family: var(--mono); font-weight: 700; }
+    html[data-look="fis"] .btn-gold, html[data-look="fis"] .btn-leather { background: var(--ink); color: var(--sheet); }
+    html[data-look="fis"] .btn-ghost { background: transparent; color: var(--ink); }
+    html[data-look="fis"] .stamp { font-family: var(--mono); border: 2px dashed currentColor; border-radius: 2px; transform: rotate(-3deg); background: var(--sheet); }
+    html[data-look="fis"] .sec-title { font-family: var(--mono); font-weight: 800; border-bottom: 2px dashed var(--ink); padding-bottom: 4px; }
+    html[data-look="fis"] .chip, html[data-look="fis"] .seg { border: 1.5px solid var(--ink); border-radius: 2px; background: var(--sheet); color: var(--ink); }
+    html[data-look="fis"] .chip.on, html[data-look="fis"] .seg button.on { background: var(--ink); color: var(--sheet); border-radius: 0; }
+    html[data-look="fis"] .inp { background: transparent; border: 0; border-bottom: 2px dashed var(--ink); border-radius: 0; }
+    html[data-look="fis"] .nav { background: var(--sheet); border-top: 2px dashed var(--ink); }
+    html[data-look="fis"] .nav button { font-family: var(--mono); border-radius: 0; }
+    html[data-look="fis"] .nav button.on { box-shadow: inset 0 -3px 0 var(--ink); }
+    html[data-look="fis"] .nav .nav-plus { background: var(--ink); color: var(--sheet); border-radius: 2px; box-shadow: none; width: 48px; height: 48px; margin-top: 2px; font-family: var(--mono); font-size: 30px; }
+    html[data-look="fis"] .sheet-card { border-radius: 0; border-top: 4px double var(--ink); }
+    html[data-look="fis"][data-mode="dark"] .btn-gold, html[data-look="fis"][data-mode="dark"] .btn-leather, html[data-look="fis"][data-mode="dark"] .chip.on { background: var(--ink); color: #1a1612; }
+
+    /* ---------- GAZETE: serif başlıklar, ince ve çift kural çizgileri ---------- */
+    html[data-look="gazete"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    html[data-look="gazete"] .page { background: color-mix(in srgb, var(--paper) 72%, #fff); }
+    html[data-look="gazete"] header.leather { background: var(--paper); color: var(--ink); border-bottom: 4px double var(--ink); box-shadow: none; font-family: var(--serif); }
+    html[data-look="gazete"] header.leather .brandrow div[style*="letter-spacing"] { color: var(--mute) !important; }
+    html[data-look="gazete"] #syncDot { filter: brightness(.6) saturate(1.4); }
+    html[data-look="gazete"] .brand-mark, html[data-look="gazete"] .hbtn { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: none; }
+    html[data-look="gazete"] .lt { padding: 6px 4px 12px; border-top: 4px solid var(--ink); margin-top: 6px; }
+    html[data-look="gazete"] .lt h1 { margin: 6px 0 0; font-family: var(--serif); font-size: 36px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    html[data-look="gazete"] .lt p { margin: 2px 0 0; color: var(--mute); font-style: italic; font-size: 14px; }
+    html[data-look="gazete"] .card, html[data-look="gazete"] .panel, html[data-look="gazete"] .group, html[data-look="gazete"] .kpi, html[data-look="gazete"] .sum, html[data-look="gazete"] .hero, html[data-look="gazete"] .m-wrap, html[data-look="gazete"] .mini-day { background: transparent; border: 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+    html[data-look="gazete"] .name-row, html[data-look="gazete"] .amt, html[data-look="gazete"] .sum .v, html[data-look="gazete"] .hero-big, html[data-look="gazete"] .t1, html[data-look="gazete"] .kpi .v, html[data-look="gazete"] .inv-code { font-family: var(--serif); }
+    html[data-look="gazete"] .sec-title { font-family: var(--serif); font-size: 21px; font-weight: 800; border-bottom: 3px double var(--ink); padding-bottom: 3px; }
+    html[data-look="gazete"] .btn { border-radius: 2px; border: 1.5px solid var(--ink); box-shadow: none; font-family: var(--serif); font-weight: 700; }
+    html[data-look="gazete"] .btn-gold, html[data-look="gazete"] .btn-leather { background: var(--ink); color: var(--sheet); }
+    html[data-look="gazete"] .btn-ghost { background: transparent; color: var(--ink); }
+    html[data-look="gazete"] .stamp { font-family: var(--serif); font-style: italic; border: 1.5px solid currentColor; border-radius: 2px; transform: none; background: transparent; }
+    html[data-look="gazete"] .chip, html[data-look="gazete"] .seg { border: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); }
+    html[data-look="gazete"] .chip.on, html[data-look="gazete"] .seg button.on { background: var(--ink); color: var(--sheet); border-radius: 0; }
+    html[data-look="gazete"] .inp { border: 1px solid var(--ink); border-radius: 0; background: var(--sheet); }
+    html[data-look="gazete"] .nav { background: var(--paper); border-top: 4px double var(--ink); }
+    html[data-look="gazete"] .nav button { font-family: var(--serif); border-radius: 0; }
+    html[data-look="gazete"] .nav button.on { box-shadow: inset 0 -3px 0 var(--ink); }
+    html[data-look="gazete"] .nav .nav-plus { background: var(--ink); color: var(--sheet); border-radius: 2px; box-shadow: none; width: 48px; height: 48px; margin-top: 2px; font-family: var(--serif); font-size: 30px; }
+    html[data-look="gazete"] .sheet-card { border-radius: 0; border-top: 4px double var(--ink); }
+    html[data-look="gazete"][data-mode="dark"] .btn-gold, html[data-look="gazete"][data-mode="dark"] .btn-leather, html[data-look="gazete"][data-mode="dark"] .chip.on { background: var(--ink); color: #1a1612; }
+    .lp-fis { background: #fffef9; border: 0; border-left: 2px dashed #999; border-right: 2px dashed #999; }
+    .lp-fis::after { content: ""; position: absolute; left: 10px; right: 10px; top: 9px; height: 5px; background: #222; box-shadow: 0 10px 0 -1px #bbb, 0 19px 0 -1px #bbb, 0 28px 0 -1px #ddd; }
+    .lp-gazete { background: #fbf8ef; border-top: 3px double #222; }
+    .lp-gazete::after { content: ""; position: absolute; left: 10px; right: 10px; top: 9px; height: 9px; background: #222; box-shadow: 0 13px 0 -3px #999, 0 21px 0 -3px #bbb; }
+    html[data-look="gazete"][data-mode="dark"] .page { background: var(--paper); }
   </style>
 </head>
 <body>
@@ -1314,7 +1386,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     try { const v = localStorage.getItem(ID_KEY); return ID_RE.test(v || "") ? v : null; } catch (e) { return null; }
   })();
   const cacheKey = () => DEFTER_ID ? KEY + ":" + DEFTER_ID : KEY;
-  const BUILD = "17";
+  const BUILD = "18";
   const FB_VERSIONS = ["13.0.0", "12.8.0", "12.2.1"]; /* sırayla denenir */
   /* Firebase web ayarları herkese açık bilgidir. firebase-config.js okunamazsa bu yedek kullanılır. */
   const FB_DEFAULT = {
@@ -1338,7 +1410,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   const GUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
   const GUN3 = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
-  const ACT_AD = { olusturuldu: "Oluşturuldu", duzenlendi: "Düzenlendi", tahsil: "Tahsil edildi", kismi: "Kısmi tahsilat", ertelendi: "Ertelendi", silindi: "Silindi", geri: "Geri getirildi", tahsilduzenle: "Tahsilat düzenlendi", tahsiliptal: "Tahsilat iptal edildi", protestoekle: "Protestolu evrak kaydı", protestonot: "Protesto takip notu", protestodurum: "Protesto durumu" };
+  const ACT_AD = { olusturuldu: "Oluşturuldu", duzenlendi: "Düzenlendi", tahsil: "Tahsil edildi", kismi: "Kısmi tahsilat", ertelendi: "Ertelendi", silindi: "Silindi", geri: "Geri getirildi", tahsilduzenle: "Tahsilat düzenlendi", tahsiliptal: "Tahsilat iptal edildi", protestoekle: "Protestolu evrak kaydı", protestonot: "Protesto takip notu", protestodurum: "Protesto durumu", protestomasraf: "Protesto masrafı" };
   const TK_AD = { soz: "Ödeme sözü", vade: "Vadeli alacak", plan: "Planlı tahsilat" };
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -3930,7 +4002,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     const ev = (k.gecmis || []).filter(g => (g.a === "tahsil" || g.a === "kismi") && !g.iptal).map(g => g.tarih || String(g.t).slice(0, 10)).sort();
     return ev.length ? ev[ev.length - 1] : (k.tahsilTarihi || null);
   }
-  function computeScores() {
+  function computeScoresBase() {
     const t = todayISO(), by = new Map();
     kayitlar().forEach(k => {
       if (statusOf(k) === "iptal") return;
@@ -4000,7 +4072,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
 
   /* ---- 2) Aktivite akışı ---- */
   const dayOf = t => toISO(new Date(t));
-  const ACT_ICON = { olusturuldu: ["✚", "pl"], duzenlendi: ["✎", "pl"], tahsil: ["✓", "th"], kismi: ["◐", "th"], ertelendi: ["↻", "er"], silindi: ["✕", "ge"], geri: ["↺", "pl"], tahsilduzenle: ["✎", "th"], tahsiliptal: ["✕", "ge"], protestoekle: ["⚖", "er"], protestonot: ["✎", "er"], protestodurum: ["⚖", "er"] };
+  const ACT_ICON = { olusturuldu: ["✚", "pl"], duzenlendi: ["✎", "pl"], tahsil: ["✓", "th"], kismi: ["◐", "th"], ertelendi: ["↻", "er"], silindi: ["✕", "ge"], geri: ["↺", "pl"], tahsilduzenle: ["✎", "th"], tahsiliptal: ["✕", "ge"], protestoekle: ["⚖", "er"], protestonot: ["✎", "er"], protestodurum: ["⚖", "er"], protestomasraf: ["₺", "er"] };
   function activityEvents() {
     if (actTick === renderTick) return actCache;
     const ev = [];
@@ -4028,6 +4100,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       case "protestoekle": return `Protestolu evrak kaydı · ${e.d || ""}`;
       case "protestonot": return `Protesto notu · ${e.d || ""}`;
       case "protestodurum": return `Protesto durumu · ${e.d || ""}`;
+      case "protestomasraf": return `Protesto masrafı · ${e.d || ""}`;
       default: return ACT_AD[e.a] || e.a;
     }
   }
@@ -4964,7 +5037,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   }
 
   /* ---- Bildirim merkezi: eklenen, tahsil edilen, silinen, düzenlenen, ertelenen, geri getirilen — hepsi ---- */
-  const ACT_KIND = { olusturuldu: "ekle", tahsil: "tahsil", kismi: "tahsil", silindi: "sil", duzenlendi: "duzenle", ertelendi: "ertele", geri: "geri", tahsilduzenle: "duzenle", tahsiliptal: "sil", protestoekle: "ekle", protestonot: "duzenle", protestodurum: "duzenle" };
+  const ACT_KIND = { olusturuldu: "ekle", tahsil: "tahsil", kismi: "tahsil", silindi: "sil", duzenlendi: "duzenle", ertelendi: "ertele", geri: "geri", tahsilduzenle: "duzenle", tahsiliptal: "sil", protestoekle: "ekle", protestonot: "duzenle", protestodurum: "duzenle", protestomasraf: "duzenle" };
   const KIND_AD = { ekle: "Eklenen", tahsil: "Tahsil edilen", sil: "Silinen", duzenle: "Düzenlenen", ertele: "Ertelenen", geri: "Geri getirilen" };
   const SEEN_KEY = "kirtasiye_bildirim_son";
   const btPref = k => !(db.ayar.bt && db.ayar.bt[k] === false);
@@ -4997,6 +5070,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
         case "protestoekle": m = `${kim} protestolu evrak ekledi: ${nm} · ${fmtTRY(rec.tutar)}`; break;
         case "protestonot": m = `${kim} protesto takip notu girdi: ${nm}`; break;
         case "protestodurum": m = `${kim} protesto durumunu değiştirdi: ${nm} · ${g.d || ""}`; break;
+        case "protestomasraf": m = `${kim} protesto masrafı işledi: ${nm} · ${g.d || ""}`; break;
       }
       if (m && btPref(kind)) out.push(m);
     });
@@ -5094,8 +5168,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   function recalcPay(rec) {
     const act = (rec.gecmis || []).filter(g => isPayEntry(g) && !g.iptal);
     const total = round2(act.reduce((a, g) => a + g.tutar, 0));
-    rec.tahsilTutar = Math.min(total, rec.tutar || total);
-    if ((rec.tutar || 0) > 0 && rec.tahsilTutar >= rec.tutar - 0.009) { rec.tahsilTutar = rec.tutar; rec.durum = "tahsil"; } else rec.durum = "bekliyor";
+    const hedef = rec.tip === "protesto" ? ptHedef(rec) : (rec.tutar || 0);
+    rec.tahsilTutar = Math.min(total, hedef || total);
+    if (hedef > 0 && rec.tahsilTutar >= hedef - 0.009) { rec.tahsilTutar = hedef; rec.durum = "tahsil"; } else rec.durum = "bekliyor";
     const last = act.map(g => g.tarih || String(g.t).slice(0, 10)).sort().slice(-1)[0];
     rec.tahsilTarihi = last || "";
   }
@@ -5134,7 +5209,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       if (!(nt > 0)) return toast("Geçerli bir tutar girin");
       if (!nd) return toast("Tarih seçin");
       const diger = round2(payRows(k).filter(r => !r.iptal && r.idx !== idx).reduce((a, r) => a + r.tutar, 0));
-      if (diger + nt > (k.tutar || 0) + 0.009) return toast("Toplam tahsilat kayıt tutarını (" + fmtTRY(k.tutar) + ") aşamaz");
+      const cap = k.tip === "protesto" ? ptHedef(k) : (k.tutar || 0);
+      if (diger + nt > cap + 0.009) return toast("Toplam tahsilat kayıt tutarını (" + fmtTRY(cap) + ") aşamaz");
       const ok = await mutateRecord(id, "Tahsilat düzenleme", rec => {
         const i = idx === -1 ? materializeLegacy(rec) : idx, g = (rec.gecmis || [])[i];
         if (!g || g.iptal) return false;
@@ -5226,26 +5302,6 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   }
 
   /* ---- Görsel tablo (cari ekstre ve raporlar için PNG) ---- */
-  function cariRows(ad) {
-    const rows = [];
-    kayitlar().filter(k => (k.musteri || "").trim() === ad).forEach(k => {
-      rows.push({ iso: k.kayitTarihi || k.vade, ord: 0, acik: `Borç · vade ${fmtDate(k.vade)}`, acik2: `${typeAd(k.tur, k)}${k.belgeNo ? " · No " + k.belgeNo : ""}`, borc: k.tutar || 0 });
-      collectEvents([k]).forEach(e => rows.push({ iso: e.iso, ord: 1, acik: "Tahsilat", acik2: `${typeAd(e.tur || k.tur, k)}${e.kim ? " · " + e.kim : ""}`, tah: e.tutar }));
-    });
-    rows.sort((a, b) => String(a.iso).localeCompare(String(b.iso)) || a.ord - b.ord);
-    let bal = 0; rows.forEach(r => { bal = round2(bal + (r.borc || 0) - (r.tah || 0)); r.bakiye = bal; });
-    return rows;
-  }
-  function openStatement(ad) {
-    const rows = cariRows(ad), borc = round2(rows.reduce((a, r) => a + (r.borc || 0), 0)), tah = round2(rows.reduce((a, r) => a + (r.tah || 0), 0));
-    openShare(todayISO(), [], "Cari hesap ekstresi", logo => drawTableImage({
-      baslik: "CARİ HESAP EKSTRESİ · " + ad, alt: `${fmtDate(rows.length ? rows[0].iso : todayISO())} – ${fmtDate(todayISO())} · ${rows.length} hareket`,
-      kolonlar: [{ ad: "Tarih", w: 14 }, { ad: "Açıklama", w: 36, flex: 1 }, { ad: "Borç", w: 16, sag: 1 }, { ad: "Tahsilat", w: 16, sag: 1 }, { ad: "Bakiye", w: 18, sag: 1 }],
-      satirlar: rows.map(r => [fmtDate(r.iso), { t: r.acik, t2: r.acik2 }, r.borc ? fmtTRY(r.borc) : "", r.tah ? { t: "+" + fmtTRY(r.tah), c: "#1f7a4d", b: 1 } : "", { t: fmtTRY(r.bakiye), b: 1, c: r.bakiye > 0 ? "#8b2e2e" : "#1f7a4d" }]),
-      ozet: [["Toplam borç", fmtTRY(borc)], ["Toplam tahsilat", fmtTRY(tah), "#7fe0a0"], ["Güncel bakiye", fmtTRY(round2(borc - tah)), borc - tah > 0 ? "#ffb4a8" : "#7fe0a0"]].concat(ptOpenFor(ad) > 0 ? [["Protestolu evrak (ayrı)", fmtTRY(ptOpenFor(ad)), "#ffb4a8"]] : [])
-    }, logo));
-  }
-
   /* ---- Rapor oluşturucu: tahsil edilen / tahsil bekleyen / ertelenen, tarih aralığı ve filtreler ---- */
   let rp = { tur: "tahsil", preset: "ay", from: "", to: "", musteri: "", odeme: "" };
   function rpRange() {
@@ -5259,60 +5315,19 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
       default: return [rp.from || "0000-01-01", rp.to || "9999-12-31"];
     }
   }
-  function reportData() {
-    const [from, to] = rpRange(), inR = iso => !!iso && iso >= from && iso <= to;
-    const mOk = k => !rp.musteri || (k.musteri || "").trim() === rp.musteri, tOk = tur => !rp.odeme || tur === rp.odeme;
-    const tahsil = (rp.tur === "tahsil" || rp.tur === "tumu") ? collectEvents().filter(e => inR(e.iso) && mOk(e.k) && tOk(e.tur || e.k.tur)).map(e => ({ iso: e.iso, ad: e.k.musteri, tur: e.tur || e.k.tur, tutar: e.tutar, durum: "Tahsil edildi", kim: e.kim, k: e.k })) : [];
-    const bek = (rp.tur === "bekleyen" || rp.tur === "tumu") ? kayitlar().filter(k => isOpen(k) && inR(k.vade) && mOk(k) && tOk(k.tur)).map(k => ({ iso: k.vade, ad: k.musteri, tur: k.tur, tutar: remaining(k), durum: isErt(k) ? "Ertelenen" : isLate(k) ? "Geciken" : k.kartBekliyor ? "Çekim bekliyor" : "Bekliyor", k })) : [];
-    const ert = rp.tur === "ertelenen" ? kayitlar().filter(k => isErt(k) && inR(k.vade) && mOk(k) && tOk(k.tur)).map(k => ({ iso: k.vade, ad: k.musteri, tur: k.tur, tutar: remaining(k), durum: `Ertelenen (${k.ertelemeSayisi}. erteleme)`, k })) : [];
-    return { tahsil, bek: bek.concat(ert), from, to };
-  }
-  const RP_TUR = [["tahsil", "Tahsil edilen"], ["bekleyen", "Tahsil bekleyen"], ["ertelenen", "Ertelenen"], ["tumu", "Tümü"]];
+  const RP_TUR = [["tahsil", "Tahsil"], ["bekleyen", "Bekleyen"], ["ertelenen", "Ertelenen"], ["protesto", "Protestolu"], ["tumu", "Tümü"]];
   const RP_PRE = [["bugun", "Bugün"], ["hafta", "Bu hafta"], ["ay", "Bu ay"], ["gecenay", "Geçen ay"], ["tum", "Tüm zamanlar"], ["ozel", "Özel"]];
   function rpGroups(rows, desc) {
     const m = new Map(); rows.forEach(r => { if (!m.has(r.iso)) m.set(r.iso, []); m.get(r.iso).push(r); });
     return [...m.entries()].sort((a, b) => desc ? b[0].localeCompare(a[0]) : a[0].localeCompare(b[0]));
   }
-  function raporBuilderHtml() {
-    const d = reportData(), [from, to] = rpRange();
-    const custs = [...new Set(kayitlar().map(k => (k.musteri || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
-    const sumT = round2(d.tahsil.reduce((a, r) => a + r.tutar, 0)), sumB = round2(d.bek.reduce((a, r) => a + r.tutar, 0));
-    const block = (baslik, rows, desc, renk) => !rows.length ? "" : `<div class="sub-h ${renk}"><span>${baslik} · ${rows.length}</span><b>${fmtTRY(round2(rows.reduce((a, r) => a + r.tutar, 0)))}</b></div>
-      ${rpGroups(rows, desc).map(([iso, rs]) => `<div class="day-h"><b>${fmtLong(iso)}</b><span>${fmtTRY(round2(rs.reduce((a, r) => a + r.tutar, 0)))}</span></div>
-        <div class="group">${rs.map(r => `<div class="row" data-open="${r.k.id}"><div class="ic ${renk === "er" ? "er" : renk === "th" ? "th" : "pl"}">${renk === "th" ? "✓" : "₺"}</div><div class="mid"><div class="t1">${esc(r.ad)}</div><div class="t2">${esc(typeAd(r.tur, r.k))} · ${esc(r.durum)}${r.kim ? " · " + esc(r.kim) : ""}</div></div><div class="v ${renk === "th" ? "th" : ""}">${renk === "th" ? "+" : ""}${fmtTRY(r.tutar)}</div></div>`).join("")}</div>`).join("")}`;
-    return `
-      <div class="seg rp-seg" data-key="rpt" data-idx="${RP_TUR.findIndex(x => x[0] === rp.tur)}" style="margin-bottom:10px"><i class="gi"></i>${RP_TUR.map(([id, ad]) => `<button data-rptur="${id}" class="${rp.tur === id ? "on" : ""}">${ad}</button>`).join("")}</div>
-      <div class="chips rp-chips" style="margin:6px 0">${RP_PRE.map(([id, ad]) => `<button class="chip ${rp.preset === id ? "on" : ""}" data-rppre="${id}">${ad}</button>`).join("")}</div>
-      <div class="row2"><div><label class="fld">Başlangıç</label><input class="inp" type="date" data-rpdate="from" value="${from === "0000-01-01" ? "" : from}" /></div><div><label class="fld">Bitiş</label><input class="inp" type="date" data-rpdate="to" value="${to === "9999-12-31" ? "" : to}" /></div></div>
-      <div class="row2"><div><label class="fld">Müşteri</label><select class="inp" data-rpsel="musteri"><option value="">Tüm müşteriler</option>${custs.map(c => `<option value="${esc(c)}" ${rp.musteri === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
-        <div><label class="fld">Ödeme türü</label><select class="inp" data-rpsel="odeme"><option value="">Tüm türler</option>${TYPES.map(t => `<option value="${t.id}" ${rp.odeme === t.id ? "selected" : ""}>${t.ad}</option>`).join("")}</select></div></div>
-      <div class="kpis" style="margin-top:12px">
-        <div class="kpi th"><div class="k"><i></i>Tahsil edilen</div><div class="v">${fmtK(sumT)}</div></div>
-        <div class="kpi pl"><div class="k"><i></i>Tahsil bekleyen</div><div class="v">${fmtK(sumB)}</div></div>
-        <div class="kpi er"><div class="k"><i></i>Kayıt</div><div class="v">${d.tahsil.length + d.bek.length}</div></div></div>
-      <div class="tpl-acts" style="margin:4px 0 6px"><button class="btn btn-gold" id="rpCsv">CSV indir</button><button class="btn btn-leather" id="rpImg">Görsel paylaş</button></div>
-      ${block("Tahsil edilenler", d.tahsil, true, "th")}${block("Tahsil bekleyenler", d.bek, false, "pl")}
-      ${(!d.tahsil.length && !d.bek.length) ? `<div class="empty">Bu ölçütlere uyan kayıt yok.</div>` : ""}`;
-  }
   function renderKeep() { const pg = document.querySelector(".page"), top = pg ? pg.scrollTop : 0; render(); const p2 = document.querySelector(".page"); if (p2) p2.scrollTop = top; }
-  function rpRowsFlat() { const d = reportData(); return d.tahsil.concat(d.bek).sort((a, b) => a.iso.localeCompare(b.iso)); }
   function rpCsv() {
     const rows = rpRowsFlat(), q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
     const lines = [["Tarih", "Müşteri", "Ödeme türü", "Tutar", "Durum", "İşlemi yapan"].map(q).join(";")].concat(rows.map(r => [fmtDate(r.iso), r.ad, typeAd(r.tur, r.k), String(r.tutar).replace(".", ","), r.durum, r.kim || ""].map(q).join(";")));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = `rapor-${rp.tur}-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast(rows.length + " satır indirildi");
-  }
-  function rpImg() {
-    const d = reportData(), rows = rpRowsFlat(), [from, to] = rpRange(), tumu = rp.tur === "tumu";
-    const ad = RP_TUR.find(x => x[0] === rp.tur)[1], lim = rows.slice(0, 80);
-    const aralik = from === "0000-01-01" ? "Tüm zamanlar" : `${fmtDate(from)} – ${fmtDate(to)}`;
-    openShare(todayISO(), [], "Rapor", logo => drawTableImage({
-      baslik: ad.toUpperCase() + " RAPORU", alt: `${aralik}${rp.musteri ? " · " + rp.musteri : ""}${rp.odeme ? " · " + typeAd(rp.odeme, {}) : ""} · ${rows.length} kayıt${rows.length > lim.length ? " (ilk 80)" : ""}`,
-      kolonlar: tumu ? [{ ad: "Tarih", w: 15 }, { ad: "Müşteri", w: 31, flex: 1 }, { ad: "Tür", w: 18 }, { ad: "Durum", w: 18 }, { ad: "Tutar", w: 18, sag: 1 }] : [{ ad: "Tarih", w: 16 }, { ad: "Müşteri", w: 38, flex: 1 }, { ad: "Ödeme türü", w: 24 }, { ad: "Tutar", w: 22, sag: 1 }],
-      satirlar: lim.map(r => tumu ? [fmtDate(r.iso), r.ad, typeAd(r.tur, r.k), r.durum, { t: fmtTRY(r.tutar), b: 1, c: r.durum === "Tahsil edildi" ? "#1f7a4d" : "#1a1612" }] : [fmtDate(r.iso), r.ad, typeAd(r.tur, r.k), { t: fmtTRY(r.tutar), b: 1, c: rp.tur === "tahsil" ? "#1f7a4d" : "#1a1612" }]),
-      ozet: [["Tahsil edilen", fmtTRY(round2(d.tahsil.reduce((a, r) => a + r.tutar, 0))), "#7fe0a0"], ["Tahsil bekleyen", fmtTRY(round2(d.bek.reduce((a, r) => a + r.tutar, 0)))], ["Kayıt sayısı", String(rows.length)]]
-    }, logo));
   }
   document.addEventListener("click", e => {
     const t = e.target.closest && e.target.closest("[data-rptur]"); if (t) { rp.tur = t.dataset.rptur; renderKeep(); return; }
@@ -5356,9 +5371,11 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     { id: "duz", ad: "Düz", alt: "Sade, ince çizgili" },
     { id: "yumusak", ad: "Yumuşak", alt: "Kabartmalı, yuvarlak" },
     { id: "kompakt", ad: "Kompakt", alt: "Sıkı liste, çok kayıt" },
-    { id: "kontur", ad: "Kontür", alt: "Kalın çizgi, sert gölge" }
+    { id: "kontur", ad: "Kontür", alt: "Kalın çizgi, sert gölge" },
+    { id: "fis", ad: "Fiş", alt: "Makbuz şeridi, kesik çizgi" },
+    { id: "gazete", ad: "Gazete", alt: "Serif başlık, çift kural" }
   ];
-  const LOOK_IDS = LOOKS.map(l => l.id), BIG_LOOKS = ["cam", "duz", "yumusak"];
+  const LOOK_IDS = LOOKS.map(l => l.id), BIG_LOOKS = ["cam", "duz", "yumusak", "gazete"];
   const curLook = () => LOOK_IDS.includes(db.gorunum) ? db.gorunum : "cam";
   const isCam = () => curLook() === "cam";
   function perfMode() {
@@ -5395,7 +5412,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   const PT_DURUM = ["Protestolu", "Bankada / noterde işlemde", "Avukata verildi", "İcra takibinde", "Ödeme sözü alındı", "Yapılandırıldı (yeni evrak)", "Zarar yazıldı"];
   const PT_NEDEN = ["Karşılıksız çek", "Hesapta yeterli bakiye yok", "Hesap kapalı", "İmza uyuşmazlığı", "Senet ödenmedi", "Diğer"];
   const protestolar = () => db.kayitlar.filter(k => k.tip === "protesto" && !k.silindi);
-  const ptKalan = k => Math.max(0, round2((k.tutar || 0) - (k.tahsilTutar || 0)));
+  const ptMasraf = k => round2((k.masraflar || []).filter(m => !m.iptal).reduce((a, m) => a + (m.tutar || 0), 0));
+  const ptHedef = k => round2((k.tutar || 0) + ptMasraf(k));
+  const ptKalan = k => Math.max(0, round2(ptHedef(k) - (k.tahsilTutar || 0)));
   const ptKapali = k => ptKalan(k) <= 0.009 || k.ptDurum === "Zarar yazıldı";
   const ptAcik = k => !ptKapali(k);
   const ptTakipGelen = k => ptAcik(k) && !!k.takipTarihi && k.takipTarihi <= todayISO();
@@ -5411,7 +5430,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
     return l.slice().sort((a, b) => (a.takipTarihi || "9999").localeCompare(b.takipTarihi || "9999") || String(b.protestoTarihi || "").localeCompare(String(a.protestoTarihi || "")));
   }
   function ptCard(k) {
-    const acik = ptAcik(k), pct = Math.min(100, Math.round((k.tahsilTutar || 0) / (k.tutar || 1) * 100)), not = ptSonNot(k);
+    const acik = ptAcik(k), pct = Math.min(100, Math.round((k.tahsilTutar || 0) / (ptHedef(k) || 1) * 100)), not = ptSonNot(k);
     return `
       <article class="card pt-card" data-ptopen="${k.id}">
         <div class="spine ${acik ? "bekliyor" : "tahsil"}"></div>
@@ -5420,8 +5439,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
           <div class="meta" style="margin-top:3px"><span class="type-pill">${ptTurAd(k)}</span>${k.belgeNo ? " · No: " + esc(k.belgeNo) : ""}${k.banka ? " · " + esc(k.banka) : ""}</div>
           <div class="pt-chips"><span class="pt-chip ${ptKalan(k) <= 0.009 ? "ok" : ""}">${esc(ptEtiket(k))}</span>${ptTakipGelen(k) ? `<span class="pt-chip warn">⏰ Takip günü</span>` : ""}</div>
         </div>
-        <div class="meta card-mid">Vade: <b>${fmtDate(k.vade)}</b> · Protesto: <b>${fmtDate(k.protestoTarihi)}</b>${k.neden ? " · " + esc(k.neden) : ""}${k.takipTarihi && acik ? ` · Sonraki takip: <b>${fmtDate(k.takipTarihi)}</b>` : ""}${not ? `<br/>“${esc(not.length > 90 ? not.slice(0, 90) + "…" : not)}”` : ""}</div>
-        <div class="card-amt"><div class="amt ${k.tahsilTutar ? "sub" : ""}">${k.tahsilTutar ? `${fmtTRY(k.tahsilTutar)} / ${fmtTRY(k.tutar)}` : fmtTRY(k.tutar)}</div><div class="meta">${acik ? "Kalan " + fmtTRY(ptKalan(k)) : "Kapandı"}</div><div class="pbar"><i style="width:${pct}%"></i></div></div>
+        <div class="meta card-mid">Vade: <b>${fmtDate(k.vade)}</b> · Protesto: <b>${fmtDate(k.protestoTarihi)}</b>${k.neden ? " · " + esc(k.neden) : ""}${ptMasraf(k) ? " · Masraf: <b>" + fmtTRY(ptMasraf(k)) + "</b>" : ""}${k.takipTarihi && acik ? ` · Sonraki takip: <b>${fmtDate(k.takipTarihi)}</b>` : ""}${not ? `<br/>“${esc(not.length > 90 ? not.slice(0, 90) + "…" : not)}”` : ""}</div>
+        <div class="card-amt"><div class="amt ${k.tahsilTutar ? "sub" : ""}">${k.tahsilTutar ? `${fmtTRY(k.tahsilTutar)} / ${fmtTRY(ptHedef(k))}` : fmtTRY(ptHedef(k))}</div><div class="meta">${acik ? "Kalan " + fmtTRY(ptKalan(k)) : "Kapandı"}</div><div class="pbar"><i style="width:${pct}%"></i></div></div>
         ${acik ? `<div class="card-foot"><div class="acts"><button class="btn btn-leather" data-ptnote="${k.id}">Takip notu</button><button class="btn btn-tahsil" data-ptpay="${k.id}">Tahsilat</button></div></div>` : ""}
       </article>`;
   }
@@ -5464,8 +5483,9 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
         <div class="grab"></div>
         <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1;font-size:18px;min-width:0;overflow-wrap:anywhere">${esc(k.musteri)}</h2><button class="btn btn-ghost" id="sheetClose">Kapat</button></div>
         <div class="meta" style="margin:2px 0 8px">⚖️ Protestolu ${ptTurAd(k).toLowerCase()}${k.belgeNo ? " · No " + esc(k.belgeNo) : ""} · <span class="pt-chip ${ptKalan(k) <= 0.009 ? "ok" : ""}">${esc(ptEtiket(k))}</span></div>
-        <div class="sum-grid">
-          <div class="sum bek"><div class="k">Tutar</div><div class="v">${fmtK(k.tutar)}</div></div>
+        <div class="sum-grid" style="grid-template-columns:repeat(${ptMasraf(k) ? 4 : 3},1fr)">
+          <div class="sum bek"><div class="k">Evrak</div><div class="v">${fmtK(k.tutar)}</div></div>
+          ${ptMasraf(k) ? `<div class="sum ert"><div class="k">Masraf</div><div class="v">${fmtK(ptMasraf(k))}</div></div>` : ""}
           <div class="sum tah"><div class="k">Tahsil</div><div class="v">${fmtK(k.tahsilTutar || 0)}</div></div>
           <div class="sum ert"><div class="k">Kalan</div><div class="v">${fmtK(ptKalan(k))}</div></div>
         </div>
@@ -5476,10 +5496,12 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
           ${k.olusturan ? `<span class="meta">Kaydeden: ${esc(k.olusturan)}</span>` : ""}
         </div>
         ${acik ? `<div class="g2"><button class="btn btn-leather" data-ptnote="${k.id}">Takip notu / durum</button><button class="btn btn-tahsil" data-ptpay="${k.id}">Tahsilat ekle</button></div>` : ""}
+        ${acik ? `<button class="btn btn-ghost" data-mxadd="${k.id}" style="width:100%;margin-top:8px">＋ Protesto masrafı ekle (noter, harç, avukat…)</button>` : ""}
         <div class="g2" style="margin-top:8px"><button class="btn btn-ghost" data-ptedit="${k.id}">Düzenle</button><button class="btn btn-ghost" data-ptdel="${k.id}" style="color:var(--red)">Sil</button></div>
         ${rows.length ? `<label class="fld">Tahsilat hareketleri</label><div class="group pay-group">${rows.map(r => `
           <div class="row pay-row ${r.iptal ? "iptal" : ""}"><div class="ic th">✓</div><div class="mid"><div class="t1">${fmtTRY(r.tutar)}</div><div class="t2">${fmtDate(r.iso)} · ${esc(typeAd(r.tur, k))}${r.kim ? " · " + esc(r.kim) : ""}${r.duz ? " · düzenlendi" : ""}${r.iptal ? " · İPTAL" : ""}${r.legacy ? " · önceki tahsilat" : ""}</div></div>
           ${r.iptal ? "" : `<div class="pay-acts"><button class="dev-del" data-payedit="${r.idx}" data-id="${k.id}">✎ Düzenle</button><button class="dev-del" data-paydel="${r.idx}" data-id="${k.id}" style="color:var(--red)">✕ İptal</button></div>`}</div>`).join("")}</div>` : ""}
+        ${ptMasrafHtml(k)}
         <label class="fld">Takip günlüğü</label>
         ${log.length ? `<ul class="hist">${log.map(g => `<li>${esc(ACT_AD[g.a] || g.a)}${g.d ? " · " + esc(g.d) : ""}<br/><span class="meta">${new Date(g.t).toLocaleString("tr-TR")}${g.k ? " · " + esc(g.k) : ""}</span></li>`).join("")}</ul>` : `<p class="meta">Henüz kayıt yok.</p>`}
       </div>`, true);
@@ -5522,7 +5544,7 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
           gecmis: [{ t: new Date().toISOString(), a: "protestoekle", d: `${ptTurAd(f)} · ${fmtTRY(tutar)}`, k: ME() || "" }] }, f);
         db.kayitlar.push(rec); save(); render(); toast("Protestolu evrak kaydedildi"); openProtesto(rec.id);
       } else {
-        if (f.tutar < (k0.tahsilTutar || 0) - 0.009) return toast("Tutar, tahsil edilenden küçük olamaz");
+        if (f.tutar + ptMasraf(k0) < (k0.tahsilTutar || 0) - 0.009) return toast("Tutar, tahsil edilenden küçük olamaz");
         const ok = await mutateRecord(id, "Protesto düzenleme", rec => {
           const eskiD = rec.ptDurum; Object.assign(rec, f);
           rec.gecmis = rec.gecmis || [];
@@ -5596,8 +5618,8 @@ html[data-look="cam"] .score-facts div { background: color-mix(in srgb, var(--le
   }
   function ptCsv() {
     const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`, l = ptList();
-    const lines = [["Müşteri", "Tür", "Belge no", "Banka / ibraz yeri", "Vade", "Protesto tarihi", "Neden", "Durum", "Tutar", "Tahsil", "Kalan", "Sonraki takip", "Son not"].map(q).join(";")]
-      .concat(l.map(k => [k.musteri, ptTurAd(k), k.belgeNo, k.banka, fmtDate(k.vade), fmtDate(k.protestoTarihi), k.neden, ptEtiket(k), String(k.tutar).replace(".", ","), String(k.tahsilTutar || 0).replace(".", ","), String(ptKalan(k)).replace(".", ","), k.takipTarihi ? fmtDate(k.takipTarihi) : "", ptSonNot(k)].map(q).join(";")));
+    const lines = [["Müşteri", "Tür", "Belge no", "Banka / ibraz yeri", "Vade", "Protesto tarihi", "Neden", "Durum", "Tutar", "Masraf", "Tahsil", "Kalan", "Sonraki takip", "Son not"].map(q).join(";")]
+      .concat(l.map(k => [k.musteri, ptTurAd(k), k.belgeNo, k.banka, fmtDate(k.vade), fmtDate(k.protestoTarihi), k.neden, ptEtiket(k), String(k.tutar).replace(".", ","), String(ptMasraf(k)).replace(".", ","), String(k.tahsilTutar || 0).replace(".", ","), String(ptKalan(k)).replace(".", ","), k.takipTarihi ? fmtDate(k.takipTarihi) : "", ptSonNot(k)].map(q).join(";")));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = `protestolu-evraklar-${todayISO()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast(l.length + " evrak indirildi");
@@ -6072,7 +6094,7 @@ var TINF_OK=0,TINF_DATA_ERROR=-3;function Tree(){this.table=new Uint16Array(16),
   function colMap(header, defs) { const m = {}; (header || []).forEach((h, i) => { const n = nH(h); for (const [k, syn] of Object.entries(defs)) if (m[k] === undefined && syn.some(s => n === s || n.startsWith(s))) { m[k] = i; break; } }); return m; }
   const D_MUS = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan", "firma"], telefon: ["telefon", "tel", "gsm", "cep"], adres: ["adres"], vergi: ["vergi", "tc"], not: ["not", "açıklama", "aciklama"] };
   const D_ODE = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan"], tur: ["ödemetürü", "odemeturu", "tür", "tur"], tutar: ["tutar", "bakiye"], vade: ["vadetarihi", "vade", "sözvade"], kayit: ["kayıttarihi", "kayit"], tahsil: ["tahsiledilen", "tahsiltutar", "ödenen", "odenen"], tahsilT: ["tahsiltarihi"], belge: ["belgeno", "belge", "çek", "senet"], telefon: ["telefon", "tel"], not: ["not", "açıklama"] };
-  const D_PRO = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan"], tur: ["evrakturu", "evraktürü", "tür", "tur"], belge: ["belgeno", "belge"], tutar: ["tutar"], vade: ["vadetarihi", "vade"], pt: ["protestotarihi", "protesto"], banka: ["banka", "şube", "ibraz"], neden: ["protestonedeni", "neden"], durum: ["takipdurumu", "durum"], takip: ["sonrakitakip", "takip"], tahsil: ["tahsiledilen", "tahsil", "ödenen"], not: ["not", "açıklama"] };
+  const D_PRO = { ad: ["müşteriadı", "müşteri", "musteri", "ad", "unvan"], tur: ["evrakturu", "evraktürü", "tür", "tur"], belge: ["belgeno", "belge"], tutar: ["tutar"], vade: ["vadetarihi", "vade"], masraf: ["protestomasrafı", "masraf"], pt: ["protestotarihi", "protesto"], banka: ["banka", "şube", "ibraz"], neden: ["protestonedeni", "neden"], durum: ["takipdurumu", "durum"], takip: ["sonrakitakip", "takip"], tahsil: ["tahsiledilen", "tahsil", "ödenen"], not: ["not", "açıklama"] };
   const findSheet = (sh, ...names) => { const k = Object.keys(sh).find(n => names.includes(nH(n))); return k ? sh[k] : null; };
   const XL_MAX = 2000;
   function planImport(sh) {
@@ -6095,7 +6117,7 @@ var TINF_OK=0,TINF_DATA_ERROR=-3;function Tree(){this.table=new Uint16Array(16),
         const tur = /senet/.test(nH(m.tur !== undefined ? r[m.tur] : "")) ? "senet" : "cek", belge = m.belge !== undefined ? String(r[m.belge] || "").trim() : "", key = ["p", ad.toLocaleLowerCase("tr"), tutar, tur, belge].join("|");
         if (seen.has(key) || protestolar().some(k => ["p", (k.musteri || "").trim().toLocaleLowerCase("tr"), k.tutar, k.tur, k.belgeNo || ""].join("|") === key)) { plan.atla++; return; } seen.add(key);
         const dr = m.durum !== undefined ? String(r[m.durum] || "").trim() : "", durum = PT_DURUM.find(d => nH(d) === nH(dr)) || PT_DURUM[0];
-        plan.prot.push({ ad, tur, belge, tutar, vade: vade || todayISO(), pt: pt || todayISO(), banka: m.banka !== undefined ? String(r[m.banka] || "").trim() : "", neden: (m.neden !== undefined && PT_NEDEN.find(d => nH(d) === nH(r[m.neden]))) || (m.neden !== undefined ? String(r[m.neden] || "").trim() : "") || PT_NEDEN[0], durum, takip: tk, tahsil: Math.min(tahsil, tutar), not: m.not !== undefined ? String(r[m.not] || "").trim() : "" }); }); }
+        plan.prot.push({ ad, tur, belge, tutar, masraf: m.masraf !== undefined ? xNum(r[m.masraf]) : 0, vade: vade || todayISO(), pt: pt || todayISO(), banka: m.banka !== undefined ? String(r[m.banka] || "").trim() : "", neden: (m.neden !== undefined && PT_NEDEN.find(d => nH(d) === nH(r[m.neden]))) || (m.neden !== undefined ? String(r[m.neden] || "").trim() : "") || PT_NEDEN[0], durum, takip: tk, tahsil: Math.min(tahsil, tutar), not: m.not !== undefined ? String(r[m.not] || "").trim() : "" }); }); }
     const names = new Set(customers().map(c => c.ad.toLocaleLowerCase("tr")));
     plan.musteri.forEach(c => { if (names.has(c.ad.toLocaleLowerCase("tr"))) plan.guncM++; else plan.yeniM++; });
     return plan;
@@ -6111,28 +6133,28 @@ var TINF_OK=0,TINF_DATA_ERROR=-3;function Tree(){this.table=new Uint16Array(16),
       db.kayitlar.push(rec);
     });
     plan.prot.forEach(r => {
-      const rec = { id: uid(), tip: "protesto", musteri: r.ad, tur: r.tur, belgeNo: r.belge, tutar: r.tutar, tahsilTutar: 0, durum: "bekliyor", turKayit: "soz", vade: r.vade, kayitTarihi: todayISO(), protestoTarihi: r.pt, banka: r.banka, neden: r.neden, ptDurum: r.durum, takipTarihi: r.takip, not: r.not, olusturan: me, ertelemeGecmisi: [], ertelemeSayisi: 0, taksitSayisi: 1, gecmis: [{ t: now, a: "protestoekle", d: "Excel ile aktarıldı", k: me }] };
+      const rec = { id: uid(), tip: "protesto", musteri: r.ad, tur: r.tur, belgeNo: r.belge, tutar: r.tutar, tahsilTutar: 0, durum: "bekliyor", turKayit: "soz", vade: r.vade, kayitTarihi: todayISO(), protestoTarihi: r.pt, banka: r.banka, neden: r.neden, ptDurum: r.durum, takipTarihi: r.takip, not: r.not, masraflar: r.masraf > 0 ? [{ id: uid(), t: now, tarih: todayISO(), tur: "Diğer", tutar: r.masraf, aciklama: "Excel ile aktarıldı", k: me }] : [], olusturan: me, ertelemeGecmisi: [], ertelemeSayisi: 0, taksitSayisi: 1, gecmis: [{ t: now, a: "protestoekle", d: "Excel ile aktarıldı", k: me }] };
       if (r.tahsil > 0) { rec.gecmis.push({ t: now, a: r.tahsil >= r.tutar - 0.009 ? "tahsil" : "kismi", d: fmtTRY(r.tahsil), tutar: r.tahsil, tarih: todayISO(), tur: "nakit", k: me }); recalcPay(rec); }
       db.kayitlar.push(rec);
     });
     save(); render();
   }
   /* ---- şablon ve dışa aktarım ---- */
-  const W_MUS = [30, 18, 36, 18, 30], W_ODE = [30, 22, 14, 14, 14, 14, 14, 16, 18, 30], W_PRO = [30, 10, 14, 14, 14, 14, 24, 22, 24, 14, 14, 30];
-  const H_MUS = ["Müşteri adı", "Telefon", "Adres", "Vergi no / TC", "Not"], H_ODE = ["Müşteri adı", "Ödeme türü", "Tutar", "Vade tarihi", "Kayıt tarihi", "Tahsil edilen", "Tahsil tarihi", "Belge no", "Telefon", "Not"], H_PRO = ["Müşteri adı", "Evrak türü", "Belge no", "Tutar", "Vade tarihi", "Protesto tarihi", "Banka / ibraz yeri", "Protesto nedeni", "Takip durumu", "Sonraki takip", "Tahsil edilen", "Not"];
+  const W_MUS = [30, 18, 36, 18, 30], W_ODE = [30, 22, 14, 14, 14, 14, 14, 16, 18, 30], W_PRO = [30, 10, 14, 14, 14, 14, 24, 22, 24, 14, 14, 14, 30];
+  const H_MUS = ["Müşteri adı", "Telefon", "Adres", "Vergi no / TC", "Not"], H_ODE = ["Müşteri adı", "Ödeme türü", "Tutar", "Vade tarihi", "Kayıt tarihi", "Tahsil edilen", "Tahsil tarihi", "Belge no", "Telefon", "Not"], H_PRO = ["Müşteri adı", "Evrak türü", "Belge no", "Tutar", "Vade tarihi", "Protesto tarihi", "Banka / ibraz yeri", "Protesto nedeni", "Takip durumu", "Sonraki takip", "Tahsil edilen", "Protesto masrafı", "Not"];
   function xlTemplate() {
     return xlsxBlob([
       { ad: "Açıklama", widths: [110], rows: [["ÖDEME DEFTERİ · EXCEL ŞABLONU"], ["Bu dosyayı doldurup uygulamada: Müşteri sekmesi → Excel ile toplu aktarım → Excel'den içeri aktar."], ["• Sayfalar: Müşteriler · Ödemeler · Protestolu. Hepsini doldurmanız gerekmez; boş bıraktığınız sayfa atlanır."], ["• Başlık satırını (1. satır) değiştirmeyin. “ÖRNEK” ile başlayan satırlar içeri aktarılmaz; silebilirsiniz."], ["• Tarihler gg.aa.yyyy (örn. 31.12.2026) ya da Excel tarihi olabilir. Tutarlar 12500 ya da 12.500,50 biçiminde yazılabilir."], ["• Ödeme türü: Nakit · Havale/EFT · Kredi Kartı Tek Çekim · Kredi Kartı Taksit · Çek · Senet."], ["• Protestolu sayfasında Takip durumu: " + PT_DURUM.join(" · ")], ["• Aynı müşteri+tutar+vade (ve tür) olan kayıtlar tekrar eklenmez. İçeri aktarmadan sonra “Son işlemi geri al” ile geri alınabilir."]] },
       { ad: "Müşteriler", widths: W_MUS, rows: [H_MUS, ["ÖRNEK Kırtasiye (bu satırı silin)", "05321112233", "Atatürk Cd. No:5 Kadıköy", "1234567890", "Haftalık sipariş"]] },
       { ad: "Ödemeler", widths: W_ODE, rows: [H_ODE, ["ÖRNEK Kırtasiye (bu satırı silin)", "Nakit", 12500.5, "31.12.2026", "01.12.2026", 2500, "10.12.2026", "F-1001", "05321112233", "Ödeme sözü"]] },
-      { ad: "Protestolu", widths: W_PRO, rows: [H_PRO, ["ÖRNEK Kırtasiye (bu satırı silin)", "Senet", "S-77", 45000, "01.10.2026", "15.11.2026", "X Bankası Kadıköy", "Senet ödenmedi", "Avukata verildi", "20.12.2026", 0, "İhtarname çekildi"]] }
+      { ad: "Protestolu", widths: W_PRO, rows: [H_PRO, ["ÖRNEK Kırtasiye (bu satırı silin)", "Senet", "S-77", 45000, "01.10.2026", "15.11.2026", "X Bankası Kadıköy", "Senet ödenmedi", "Avukata verildi", "20.12.2026", 0, 350, "İhtarname çekildi"]] }
     ]);
   }
   function xlExport() {
     const dm = s => s ? fmtDate(s) : "";
     const mus = customers().map(c => { const d = custInfo(c.ad) || {}; return [c.ad, d.telefon || c.tel || "", d.adres || "", d.vergi || "", d.not || ""]; });
     const ode = kayitlar().sort((a, b) => String(a.vade).localeCompare(String(b.vade))).map(k => [k.musteri, typeAd(k.tur, k), k.tutar, dm(k.vade), dm(k.kayitTarihi), k.tahsilTutar || 0, dm(k.tahsilTarihi), k.belgeNo || "", k.telefon || custPhone(k.musteri), k.not || ""]);
-    const pro = protestolar().map(k => [k.musteri, ptTurAd(k), k.belgeNo || "", k.tutar, dm(k.vade), dm(k.protestoTarihi), k.banka || "", k.neden || "", k.ptDurum || PT_DURUM[0], dm(k.takipTarihi), k.tahsilTutar || 0, k.not || ""]);
+    const pro = protestolar().map(k => [k.musteri, ptTurAd(k), k.belgeNo || "", k.tutar, dm(k.vade), dm(k.protestoTarihi), k.banka || "", k.neden || "", k.ptDurum || PT_DURUM[0], dm(k.takipTarihi), k.tahsilTutar || 0, ptMasraf(k), k.not || ""]);
     return xlsxBlob([{ ad: "Müşteriler", widths: W_MUS, rows: [H_MUS].concat(mus) }, { ad: "Ödemeler", widths: W_ODE, rows: [H_ODE].concat(ode) }, { ad: "Protestolu", widths: W_PRO, rows: [H_PRO].concat(pro) }]);
   }
   function xlDownload(blob, ad) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ad; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
@@ -6178,6 +6200,172 @@ var TINF_OK=0,TINF_DATA_ERROR=-3;function Tree(){this.table=new Uint16Array(16),
     document.getElementById("xlApply").onclick = () => { applyImport(plan); closeSheet(); toast(`${n} kayıt aktarıldı`, UNDO); };
   }
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#xlOpen, #sXl")) openExcelSheet(); });
+  /* ================= v18: PROTESTO PUANI · MASRAFLAR · RAPOR · CARİ EKSTRE ================= */
+  /* ---- puan: protestolu evrak müşteri puanını düşürür ---- */
+  function computeScores() {
+    const out = computeScoresBase(), by = new Map();
+    protestolar().forEach(k => { const n = (k.musteri || "").trim(); if (!n) return; if (!by.has(n)) by.set(n, []); by.get(n).push(k); });
+    by.forEach((list, ad) => {
+      const acik = list.filter(k => ptAcik(k) || k.ptDurum === "Zarar yazıldı"), kapali = list.filter(k => !acik.includes(k));
+      let pen = 0; acik.forEach((k, i) => { pen += i === 0 ? 1.5 : 0.75; }); pen += kapali.length * 0.5;
+      const s = out.get(ad), base = (s && !s.yeni) ? s.score : 5;
+      let sc = Math.max(1, Math.round((base - pen) * 2) / 2); if (acik.length) sc = Math.min(sc, 2);
+      out.set(ad, Object.assign({ ad, n: 0, avg: 0, ertN: 0 }, s || {}, { yeni: false, score: sc, label: sc >= 4.5 ? "Çok güvenilir" : sc >= 3.5 ? "Güvenilir" : sc >= 2.5 ? "Dikkatli" : "Riskli", pt: { acik: acik.length, kapali: kapali.length, ceza: pen, onceki: base } }));
+    });
+    return out;
+  }
+  { const _sp = scorePanel; scorePanel = function (ad) {
+    const h = _sp.apply(this, arguments), s = scoreOf(ad);
+    if (!s || !s.pt) return h;
+    const line = `<div class="meta" style="margin-top:8px;color:var(--red)">⚖️ Protestolu evrak: ${s.pt.acik} açık · ${s.pt.kapali} kapalı → puandan <b>−${s.pt.ceza}</b> düşüldü${s.pt.acik ? "; açık protestoda puan en fazla 2 ★" : ""}.</div>`;
+    return /<\/div>\s*$/.test(h) ? h.replace(/<\/div>\s*$/, line + "</div>") : h + line;
+  }; }
+  /* ---- protesto masrafları ---- */
+  const PT_MASRAF = ["Noter protesto masrafı", "Harç / damga", "Avukat ücreti", "İcra masrafı", "Posta / tebligat", "Faiz / gecikme bedeli", "Diğer"];
+  const ptAktifMasraflar = k => (k.masraflar || []).filter(m => !m.iptal);
+  function ptMasrafHtml(k) {
+    const all = (k.masraflar || []).slice().sort((a, b) => String(a.tarih).localeCompare(String(b.tarih)));
+    if (!all.length) return "";
+    return `<label class="fld">Protesto masrafları · toplam ${fmtTRY(ptMasraf(k))}</label><div class="group">${all.map(m => `<div class="row pay-row ${m.iptal ? "iptal" : ""}"><div class="ic er">₺</div><div class="mid"><div class="t1">${fmtTRY(m.tutar)}</div><div class="t2">${fmtDate(m.tarih)} · ${esc(m.tur)}${m.aciklama ? " · " + esc(m.aciklama) : ""}${m.k ? " · " + esc(m.k) : ""}${m.iptal ? " · İPTAL" : ""}</div></div>${m.iptal ? "" : `<div class="pay-acts"><button class="dev-del" data-mxdel="${m.id}" data-id="${k.id}" style="color:var(--red)">✕ İptal</button></div>`}</div>`).join("")}</div>`;
+  }
+  function openPtMasraf(id) {
+    const k = db.kayitlar.find(x => x.id === id); if (!k) return;
+    openSheet(`
+      <div class="sheet-card">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center"><h2 style="flex:1;font-size:18px;min-width:0;overflow-wrap:anywhere">Protesto masrafı · ${esc(k.musteri)}</h2><button class="btn btn-ghost" id="sheetClose">Vazgeç</button></div>
+        <div class="meta" style="margin:6px 0">${ptTurAd(k)}${k.belgeNo ? " " + esc(k.belgeNo) : ""} · evrak ${fmtTRY(k.tutar)} · mevcut masraf ${fmtTRY(ptMasraf(k))}</div>
+        <label class="fld">Masraf türü</label><select class="inp" id="mxTur">${PT_MASRAF.map(t => `<option>${esc(t)}</option>`).join("")}</select>
+        <label class="fld">Tutar</label><input class="inp" id="mxTutar" inputmode="decimal" placeholder="0,00" />
+        <label class="fld">Tarih</label><input class="inp" id="mxTarih" type="date" value="${todayISO()}" />
+        <label class="fld">Açıklama (isteğe bağlı)</label><input class="inp" id="mxAcik" placeholder="Örn. noter yevmiye no" />
+        <button class="btn btn-gold" id="mxSave" style="width:100%;margin-top:14px">Masrafı kaydet</button>
+      </div>`);
+    document.getElementById("sheetClose").onclick = () => openProtesto(id);
+    moneyMask("mxTutar");
+    document.getElementById("mxSave").onclick = async () => {
+      const tur = document.getElementById("mxTur").value, tutar = parseMoney(document.getElementById("mxTutar").value), tarih = document.getElementById("mxTarih").value || todayISO(), aciklama = document.getElementById("mxAcik").value.trim();
+      if (!(tutar > 0)) return toast("Masraf tutarını girin");
+      const ok = await mutateRecord(id, "Protesto masrafı", rec => {
+        rec.masraflar = rec.masraflar || [];
+        rec.masraflar.push({ id: uid(), t: new Date().toISOString(), tarih, tur, tutar, aciklama, k: ME() || "" });
+        rec.gecmis = rec.gecmis || []; rec.gecmis.push({ t: new Date().toISOString(), a: "protestomasraf", d: `${tur} · ${fmtTRY(tutar)}`, k: ME() || "" });
+        recalcPay(rec); return true;
+      });
+      if (ok) { toast("Masraf eklendi: toplam alacak güncellendi"); render(); openProtesto(id); }
+    };
+  }
+  async function ptMasrafSil(id, mid) {
+    if (!(await guardDelete())) return;
+    if (!confirm("Bu masraf kaydı iptal edilsin mi?")) return;
+    const ok = await mutateRecord(id, "Masraf iptali", rec => {
+      const m = (rec.masraflar || []).find(x => x.id === mid); if (!m || m.iptal) return false;
+      m.iptal = true; rec.gecmis = rec.gecmis || []; rec.gecmis.push({ t: new Date().toISOString(), a: "protestomasraf", d: `İptal: ${m.tur} · ${fmtTRY(m.tutar)}`, k: ME() || "" });
+      recalcPay(rec); return true;
+    });
+    if (ok) { toast("Masraf iptal edildi"); render(); openProtesto(id); }
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest ? e.target : null; if (!t) return; let b;
+    if ((b = t.closest("[data-mxadd]"))) { e.stopPropagation(); return openPtMasraf(b.dataset.mxadd); }
+    if ((b = t.closest("[data-mxdel]"))) { e.stopPropagation(); return ptMasrafSil(b.dataset.id, b.dataset.mxdel); }
+  }, true);
+  /* ---- Rapor: protestolu evraklar ---- */
+  function ptCollectEvents() { const ev = []; protestolar().forEach(k => payRows(k).filter(r => !r.iptal).forEach(r => ev.push({ k, iso: r.iso, tutar: r.tutar, kim: r.kim, tur: r.tur }))); return ev; }
+  function reportData() {
+    const [from, to] = rpRange(), inR = iso => !!iso && iso >= from && iso <= to;
+    const mOk = k => !rp.musteri || (k.musteri || "").trim() === rp.musteri, tOk = tur => !rp.odeme || tur === rp.odeme;
+    const wantT = rp.tur === "tahsil" || rp.tur === "tumu";
+    const tahsil = wantT ? collectEvents().filter(e => inR(e.iso) && mOk(e.k) && tOk(e.tur || e.k.tur)).map(e => ({ iso: e.iso, ad: e.k.musteri, tur: e.tur || e.k.tur, tutar: e.tutar, durum: "Tahsil edildi", kim: e.kim, k: e.k }))
+      .concat(ptCollectEvents().filter(e => inR(e.iso) && mOk(e.k) && tOk(e.tur)).map(e => ({ iso: e.iso, ad: e.k.musteri, tur: e.tur, tutar: e.tutar, durum: "Tahsil edildi · protestolu", kim: e.kim, k: e.k, prot: true }))) : [];
+    const bek = (rp.tur === "bekleyen" || rp.tur === "tumu") ? kayitlar().filter(k => isOpen(k) && inR(k.vade) && mOk(k) && tOk(k.tur)).map(k => ({ iso: k.vade, ad: k.musteri, tur: k.tur, tutar: remaining(k), durum: isErt(k) ? "Ertelenen" : isLate(k) ? "Geciken" : k.kartBekliyor ? "Çekim bekliyor" : "Bekliyor", k })) : [];
+    const ert = rp.tur === "ertelenen" ? kayitlar().filter(k => isErt(k) && inR(k.vade) && mOk(k) && tOk(k.tur)).map(k => ({ iso: k.vade, ad: k.musteri, tur: k.tur, tutar: remaining(k), durum: `Ertelenen (${k.ertelemeSayisi}. erteleme)`, k })) : [];
+    const prot = (rp.tur === "protesto" || rp.tur === "tumu") ? protestolar().filter(k => inR(k.protestoTarihi) && mOk(k) && tOk(k.tur)).map(k => ({ iso: k.protestoTarihi, ad: k.musteri, tur: k.tur, tutar: ptKalan(k), durum: ptEtiket(k), k, prot: true })) : [];
+    return { tahsil, bek: bek.concat(ert), prot, from, to };
+  }
+  function raporBuilderHtml() {
+    const d = reportData(), [from, to] = rpRange();
+    const custs = [...new Set(kayitlar().concat(protestolar()).map(k => (k.musteri || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
+    const sumT = round2(d.tahsil.reduce((a, r) => a + r.tutar, 0)), sumB = round2(d.bek.reduce((a, r) => a + r.tutar, 0)), sumP = round2(d.prot.reduce((a, r) => a + r.tutar, 0));
+    const block = (baslik, rows, desc, renk) => !rows.length ? "" : `<div class="sub-h ${renk}"><span>${baslik} · ${rows.length}</span><b>${fmtTRY(round2(rows.reduce((a, r) => a + r.tutar, 0)))}</b></div>
+      ${rpGroups(rows, desc).map(([iso, rs]) => `<div class="day-h"><b>${fmtLong(iso)}</b><span>${fmtTRY(round2(rs.reduce((a, r) => a + r.tutar, 0)))}</span></div>
+        <div class="group">${rs.map(r => `<div class="row" data-open="${r.k.id}"><div class="ic ${renk === "th" ? "th" : renk === "er" ? "er" : "pl"}">${renk === "th" ? "✓" : renk === "er" ? "!" : "₺"}</div><div class="mid"><div class="t1">${esc(r.ad)}</div><div class="t2">${esc(typeAd(r.tur, r.k))} · ${esc(r.durum)}${r.kim ? " · " + esc(r.kim) : ""}</div></div><div class="v ${renk === "th" ? "th" : ""}">${renk === "th" ? "+" : ""}${fmtTRY(r.tutar)}</div></div>`).join("")}</div>`).join("")}`;
+    return `
+      <div class="seg rp-seg" data-key="rpt" data-idx="${RP_TUR.findIndex(x => x[0] === rp.tur)}" style="margin-bottom:10px"><i class="gi"></i>${RP_TUR.map(([id, ad]) => `<button data-rptur="${id}" class="${rp.tur === id ? "on" : ""}">${ad}</button>`).join("")}</div>
+      <div class="chips rp-chips" style="margin:6px 0">${RP_PRE.map(([id, ad]) => `<button class="chip ${rp.preset === id ? "on" : ""}" data-rppre="${id}">${ad}</button>`).join("")}</div>
+      <div class="row2"><div><label class="fld">Başlangıç</label><input class="inp" type="date" data-rpdate="from" value="${from === "0000-01-01" ? "" : from}" /></div><div><label class="fld">Bitiş</label><input class="inp" type="date" data-rpdate="to" value="${to === "9999-12-31" ? "" : to}" /></div></div>
+      <div class="row2"><div><label class="fld">Müşteri</label><select class="inp" data-rpsel="musteri"><option value="">Tüm müşteriler</option>${custs.map(c => `<option value="${esc(c)}" ${rp.musteri === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+        <div><label class="fld">Ödeme / evrak türü</label><select class="inp" data-rpsel="odeme"><option value="">Tüm türler</option>${TYPES.map(t => `<option value="${t.id}" ${rp.odeme === t.id ? "selected" : ""}>${t.ad}</option>`).join("")}</select></div></div>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi th"><div class="k"><i></i>Tahsil edilen</div><div class="v">${fmtK(sumT)}</div></div>
+        <div class="kpi pl"><div class="k"><i></i>Tahsil bekleyen</div><div class="v">${fmtK(sumB)}</div></div>
+        <div class="kpi er"><div class="k"><i></i>Protestolu</div><div class="v">${fmtK(sumP)}</div></div></div>
+      <div class="meta" style="margin:2px 2px 6px">Toplam ${d.tahsil.length + d.bek.length + d.prot.length} kayıt · tahsil edilen tutara protestolu evrak tahsilatları da dahildir.</div>
+      <div class="tpl-acts" style="margin:4px 0 6px"><button class="btn btn-gold" id="rpCsv">CSV indir</button><button class="btn btn-leather" id="rpImg">Görsel paylaş</button></div>
+      ${block("Tahsil edilenler", d.tahsil, true, "th")}${block("Tahsil bekleyenler", d.bek, false, "pl")}${block("Protestolu evraklar (kalan alacak)", d.prot, false, "er")}
+      ${(!d.tahsil.length && !d.bek.length && !d.prot.length) ? `<div class="empty">Bu ölçütlere uyan kayıt yok.</div>` : ""}`;
+  }
+  function rpRowsFlat() { const d = reportData(); return d.tahsil.concat(d.bek, d.prot).sort((a, b) => a.iso.localeCompare(b.iso)); }
+  const RP_AD = { tahsil: "TAHSİL EDİLEN", bekleyen: "TAHSİL BEKLEYEN", ertelenen: "ERTELENEN", protesto: "PROTESTOLU", tumu: "TÜM İŞLEMLER" };
+  function rpImg() {
+    const d = reportData(), rows = rpRowsFlat(), [from, to] = rpRange(), withD = rp.tur === "tumu" || rp.tur === "protesto", lim = rows.slice(0, 80);
+    const aralik = from === "0000-01-01" ? "Tüm zamanlar" : `${fmtDate(from)} – ${fmtDate(to)}`;
+    openShare(todayISO(), [], "Rapor", logo => drawTableImage({
+      baslik: RP_AD[rp.tur] + " RAPORU", alt: `${aralik}${rp.musteri ? " · " + rp.musteri : ""}${rp.odeme ? " · " + typeAd(rp.odeme, {}) : ""} · ${rows.length} kayıt${rows.length > lim.length ? " (ilk 80)" : ""}`,
+      kolonlar: withD ? [{ ad: "Tarih", w: 15 }, { ad: "Müşteri", w: 31, flex: 1 }, { ad: "Tür", w: 18 }, { ad: "Durum", w: 18 }, { ad: "Tutar", w: 18, sag: 1 }] : [{ ad: "Tarih", w: 16 }, { ad: "Müşteri", w: 38, flex: 1 }, { ad: "Ödeme türü", w: 24 }, { ad: "Tutar", w: 22, sag: 1 }],
+      satirlar: lim.map(r => withD ? [fmtDate(r.iso), r.ad, typeAd(r.tur, r.k), r.durum, { t: fmtTRY(r.tutar), b: 1, c: /Tahsil edildi/.test(r.durum) ? "#1f7a4d" : r.prot ? "#8b2e2e" : "#1a1612" }] : [fmtDate(r.iso), r.ad, typeAd(r.tur, r.k), { t: fmtTRY(r.tutar), b: 1, c: rp.tur === "tahsil" ? "#1f7a4d" : "#1a1612" }]),
+      ozet: [["Tahsil edilen", fmtTRY(round2(d.tahsil.reduce((a, r) => a + r.tutar, 0))), "#7fe0a0"], ["Tahsil bekleyen", fmtTRY(round2(d.bek.reduce((a, r) => a + r.tutar, 0)))], ["Protestolu (kalan)", fmtTRY(round2(d.prot.reduce((a, r) => a + r.tutar, 0))), "#ffb4a8"]]
+    }, logo));
+  }
+  /* ---- Cari ekstre: tüm işlemler ---- */
+  function cariRows(ad) {
+    const rows = [], key = s => String(s || "").trim().toLocaleLowerCase("tr"), me = key(ad);
+    kayitlar().filter(k => key(k.musteri) === me).forEach(k => {
+      const soz = k.turKayit !== "vade", det = `${typeAd(k.tur, k)}${k.belgeNo ? " · No " + k.belgeNo : ""}`;
+      rows.push({ iso: k.kayitTarihi || k.vade, ord: 0, acik: `${soz ? "Ödeme sözü" : "Vadeli satış"} · vade ${fmtDate(k.vade)}`, acik2: det, borc: k.tutar || 0 });
+      collectEvents([k]).forEach(e => rows.push({ iso: e.iso, ord: 2, acik: "Tahsilat", acik2: `${typeAd(e.tur || k.tur, k)}${e.kim ? " · " + e.kim : ""}`, tah: e.tutar }));
+      (k.ertelemeGecmisi || []).forEach(g => rows.push({ iso: String(g.t || "").slice(0, 10) || k.kayitTarihi, ord: 1, info: true, acik: `Ertelendi · ${fmtDate(g.eski)} → ${fmtDate(g.yeni)}`, acik2: `${g.isl ? "İşletme kaynaklı · " : g.auto ? "Otomatik · " : ""}${g.neden || ""}` }));
+      (k.gecmis || []).filter(g => g.iptal).forEach(g => rows.push({ iso: String(g.iptalT || g.t).slice(0, 10), ord: 3, info: true, acik: "Tahsilat iptal edildi", acik2: fmtTRY(g.tutar) }));
+    });
+    protestolar().filter(k => key(k.musteri) === me).forEach(k => {
+      rows.push({ iso: k.protestoTarihi || k.kayitTarihi, ord: 0, acik: `Protesto · ${ptTurAd(k)}${k.belgeNo ? " " + k.belgeNo : ""}`, acik2: `${k.neden || ""} · vade ${fmtDate(k.vade)}`, borc: k.tutar || 0 });
+      ptAktifMasraflar(k).forEach(m => rows.push({ iso: m.tarih, ord: 1, acik: "Protesto masrafı", acik2: `${m.tur}${m.aciklama ? " · " + m.aciklama : ""}`, borc: m.tutar }));
+      payRows(k).filter(r => !r.iptal).forEach(r => rows.push({ iso: r.iso, ord: 2, acik: "Tahsilat (protestolu)", acik2: `${typeAd(r.tur, k)}${r.kim ? " · " + r.kim : ""}`, tah: r.tutar }));
+    });
+    rows.sort((a, b) => String(a.iso).localeCompare(String(b.iso)) || a.ord - b.ord);
+    let bal = 0; rows.forEach(r => { if (!r.info) { bal = round2(bal + (r.borc || 0) - (r.tah || 0)); } r.bakiye = bal; });
+    return rows;
+  }
+  function openStatement(ad) {
+    const key = s => String(s || "").trim().toLocaleLowerCase("tr"), me = key(ad), rows = cariRows(ad);
+    const borc = round2(rows.reduce((a, r) => a + (r.borc || 0), 0)), tah = round2(rows.reduce((a, r) => a + (r.tah || 0), 0));
+    const plan = kayitlar().filter(k => key(k.musteri) === me && isOpen(k)).sort((a, b) => String(a.vade).localeCompare(String(b.vade)));
+    const pacik = protestolar().filter(k => key(k.musteri) === me && ptAcik(k));
+    const sumPlan = round2(plan.reduce((a, k) => a + remaining(k), 0)), sumPt = round2(pacik.reduce((a, k) => a + ptKalan(k), 0));
+    const hareket = rows.map(r => r.info ? [fmtDate(r.iso), { t: r.acik, t2: r.acik2, c: "#6b5a2a", b: 0 }, "", "", ""] : [fmtDate(r.iso), { t: r.acik, t2: r.acik2 }, r.borc ? fmtTRY(r.borc) : "", r.tah ? { t: "+" + fmtTRY(r.tah), c: "#1f7a4d", b: 1 } : "", { t: fmtTRY(r.bakiye), b: 1, c: r.bakiye > 0 ? "#8b2e2e" : "#1f7a4d" }]);
+    const satirlar = [{ sec: "HAREKETLER · " + rows.length, sub: "" }].concat(hareket.length ? hareket : [[{ t: "Henüz hareket yok", b: 0 }, "", "", "", ""]]);
+    if (plan.length) satirlar.push({ sec: "BEKLEYEN / VADESİ GELEN ÖDEMELER · " + plan.length, sub: fmtTRY(sumPlan) }), plan.forEach(k => satirlar.push([fmtDate(k.vade), { t: `${k.turKayit !== "vade" ? "Ödeme sözü" : "Vadeli"} · ${typeAd(k.tur, k)}`, t2: isLate(k) ? "GECİKMİŞ" : isErt(k) ? `Ertelenen (${k.ertelemeSayisi}. erteleme)` : k.kartBekliyor ? "Kart çekimi bekleniyor" : "Bekliyor" }, { t: fmtTRY(remaining(k)), b: 1 }, "", ""]));
+    if (pacik.length) satirlar.push({ sec: "PROTESTOLU EVRAKLAR (açık) · " + pacik.length, sub: fmtTRY(sumPt) }), pacik.forEach(k => satirlar.push([fmtDate(k.protestoTarihi), { t: `${ptTurAd(k)}${k.belgeNo ? " " + k.belgeNo : ""}`, t2: ptEtiket(k) + (ptMasraf(k) ? " · masraf " + fmtTRY(ptMasraf(k)) : "") }, { t: fmtTRY(ptKalan(k)), b: 1, c: "#8b2e2e" }, "", ""]));
+    openShare(todayISO(), [], "Cari hesap ekstresi", logo => drawTableImage({
+      baslik: "CARİ HESAP EKSTRESİ · " + ad, alt: `${fmtDate(rows.length ? rows[0].iso : todayISO())} – ${fmtDate(todayISO())} · ${rows.length} hareket`,
+      kolonlar: [{ ad: "Tarih", w: 14 }, { ad: "Açıklama", w: 36, flex: 1 }, { ad: "Borç", w: 16, sag: 1 }, { ad: "Tahsilat", w: 16, sag: 1 }, { ad: "Bakiye", w: 18, sag: 1 }],
+      satirlar, ozet: [["Toplam borç", fmtTRY(borc)], ["Toplam tahsilat", fmtTRY(tah), "#7fe0a0"], ["Güncel bakiye", fmtTRY(round2(borc - tah)), borc - tah > 0 ? "#ffb4a8" : "#7fe0a0"]].concat(sumPt > 0 ? [["Bunun protestolu kısmı", fmtTRY(sumPt), "#ffb4a8"]] : [])
+    }, logo));
+  }
+  /* ================= TEK YERLEŞİMLİ İŞLEM PENCERELERİ ================= */
+  const FS_SHORT = ["tSave", "eSave", "peSave", "ppSave", "pnSave", "mxSave", "ciSave"], FS_LONG = ["fSave", "ptSave"];
+  function normalizeSheet() {
+    const card = document.querySelector("#sheet .sheet-card"); if (!card) return;
+    const isShort = FS_SHORT.some(i => card.querySelector("#" + i)), isLong = FS_LONG.some(i => card.querySelector("#" + i));
+    if (!isShort && !isLong) return;
+    card.classList.add("fsheet"); card.classList.toggle("fsheet-long", isLong); if (isShort) card.classList.remove("full");
+    const h2 = card.querySelector("h2"); let head = null;
+    if (h2) { if (h2.parentElement !== card) head = h2.parentElement; else { head = document.createElement("div"); h2.before(head); head.append(h2); const cl = card.querySelector(":scope > #sheetClose"); if (cl) { cl.textContent = "Vazgeç"; cl.removeAttribute("style"); head.append(cl); } } }
+    if (head) head.classList.add("fhead");
+    const save = card.querySelector(FS_SHORT.concat(FS_LONG).map(i => "#" + i).join(","));
+    if (save) { save.classList.add("fsave"); if (save.parentElement === card && !card.querySelector(":scope > .fgap")) { const g = document.createElement("div"); g.className = "fgap"; save.before(g); } }
+  }
+  { const _os3 = openSheet; openSheet = function () { const r = _os3.apply(this, arguments); normalizeSheet(); return r; }; }
   /* ---------- BAŞLAT ---------- */
   applyTheme();
   if (cloudReady() && !DEFTER_ID) {
